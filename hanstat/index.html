@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-flavor="mocha">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e1e2e">
+  <meta name="description" content="hanstat counts the characters and words of Chinese EPUB and TXT books, measures them against what you know, and gives you a place to read them. Windows, macOS and Linux.">
+  <meta property="og:title" content="hanstat">
+  <meta property="og:description" content="How hard is this Chinese book for you?">
+  <meta property="og:image" content="https://caocaochan.github.io/hanstat/home.webp">
+  <title>hanstat · CaoCao</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <script>
+    try {
+      const flavor = localStorage.getItem('hanstat-flavor');
+      if (['latte', 'frappe', 'macchiato', 'mocha'].includes(flavor)) document.documentElement.dataset.flavor = flavor;
+    } catch {}
+  </script>
+  <link rel="preload" href="./wenkai-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./hanstat.css">
+  <script type="module" src="./hanstat.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="shell header-inner" aria-label="Site">
+      <a class="brand" href="../">
+        <span class="brand-mark" lang="zh-Hans" aria-hidden="true">曹</span>
+        CaoCao
+      </a>
+      <div class="header-links">
+        <a href="../dictionaries/">Dictionaries</a>
+        <a class="header-github" href="https://github.com/caocaochan/hanstat">GitHub</a>
+        <fieldset class="flavors" id="flavors">
+          <legend class="visually-hidden">Catppuccin flavour</legend>
+          <label title="Latte"><input type="radio" name="flavor" value="latte"><span class="visually-hidden">Latte</span></label>
+          <label title="Frappé"><input type="radio" name="flavor" value="frappe"><span class="visually-hidden">Frappé</span></label>
+          <label title="Macchiato"><input type="radio" name="flavor" value="macchiato"><span class="visually-hidden">Macchiato</span></label>
+          <label title="Mocha"><input type="radio" name="flavor" value="mocha" checked><span class="visually-hidden">Mocha</span></label>
+        </fieldset>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="lockup"><img src="./icon.png" width="52" height="52" alt=""> hanstat</p>
+        <h1 id="page-title">How hard is this book for <em>you?</em></h1>
+        <p class="lede">hanstat counts the characters and words of Chinese books, measures them against what you know, and gives you a place to read them.</p>
+        <div class="hero-actions">
+          <a class="button" id="hero-download" href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-x86_64-pc-windows-msvc.zip">Download for Windows</a>
+          <a class="text-link" id="all-platforms" href="#download">All platforms</a>
+        </div>
+        <p class="fine"><span data-release hidden>Version <a data-version href="https://github.com/caocaochan/hanstat/releases/latest"></a>, released <time data-date></time>. </span>Free and open source. EPUB and TXT.</p>
+      </div>
+
+      <div class="reader" id="reader">
+        <div class="reader-bar">
+          <p class="reader-title"><span lang="zh-Hans">故乡</span> <span class="reader-author" lang="zh-Hans">鲁迅</span></p>
+          <button class="reader-direction" id="direction" type="button" hidden>Horizontal text</button>
+        </div>
+        <div class="reader-desk">
+          <div class="reader-page" id="page" lang="zh-Hans" tabindex="0" role="region" aria-label="Opening of Lu Xun’s Hometown">
+            <p>我冒了严寒，回到相隔二千余里，别了二十余年的故乡去。</p>
+            <p>时候既然是深冬；渐近故乡时，天气又阴晦了，冷风吹进船舱中，呜呜的响，从篷隙向外一望，苍黄的天底下，远近横着几个萧索的荒村，没有一些活气。我的心禁不住悲凉起来了。</p>
+            <p>阿！这不是我二十年来时时记得的故乡？</p>
+            <p>我所记得的故乡全不如此。我的故乡好得多了。但要我记起他的美丽，说出他的佳处来，却又没有影像，没有言辞了。仿佛也就如此。</p>
+          </div>
+        </div>
+        <div class="reader-panel" id="panel" hidden>
+          <fieldset class="levels" id="levels">
+            <legend>HSK 3.0 words you know</legend>
+            <div class="level-row">
+              <label><input type="radio" name="level" value="0"><span>None</span></label>
+              <label><input type="radio" name="level" value="1"><span>1</span></label>
+              <label><input type="radio" name="level" value="2"><span>2</span></label>
+              <label><input type="radio" name="level" value="3"><span>3</span></label>
+              <label><input type="radio" name="level" value="4" checked><span>4</span></label>
+              <label><input type="radio" name="level" value="5"><span>5</span></label>
+              <label><input type="radio" name="level" value="6"><span>6</span></label>
+              <label><input type="radio" name="level" value="7"><span>7–9</span></label>
+            </div>
+          </fieldset>
+          <div class="readout" role="status">
+            <p class="readout-percent"><strong id="percent"></strong><span>of running words known</span></p>
+            <p class="readout-difficulty" id="difficulty"></p>
+            <p class="readout-note" id="note"></p>
+          </div>
+          <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter"></div><i style="left:80%"></i><i style="left:90%"></i><i style="left:95%"></i><i style="left:98%"></i></div>
+          <p class="reader-hint">Underlined words are unknown. Click one to mark it known. <button type="button" id="reset" hidden>Reset</button></p>
+        </div>
+      </div>
+    </section>
+
+    <figure class="home shell">
+      <img src="./home.webp" width="2000" height="1154" loading="lazy" alt="hanstat’s Home page: the book being read with its cover, chapter, progress and time left, today’s reading with the streak, and the covers of recently read books">
+      <figcaption>Home opens on the book you’re reading, how long it has left, and today’s reading.</figcaption>
+    </figure>
+
+    <section class="feature shell" aria-labelledby="count">
+      <p class="entry"><span class="entry-hanzi" lang="zh-Hans">数</span><span lang="zh-Latn-pinyin">shǔ</span><span>to count</span></p>
+      <div class="feature-body">
+        <h2 id="count">Every character and word</h2>
+        <p class="feature-lede">Open an EPUB or TXT, or drop it on the window. Characters are counted exactly, across every Unicode block. Words come from LTP for Simplified, CKIP for Traditional, or jieba.</p>
+        <div class="cuts">
+          <div class="cut">
+            <p class="cut-words" lang="zh-Hans"><span>木柯</span><span class="new-cut">跑</span></p>
+            <p>A name glued to its verb is split off again when the book uses it often.</p>
+          </div>
+          <div class="cut">
+            <p class="cut-words" lang="zh-Hans"><span>此时此刻</span></p>
+            <p>An idiom counts as one word.</p>
+          </div>
+          <div class="cut">
+            <p class="cut-words" lang="zh-Hans"><span>他</span><span>妈</span><span class="new-cut">凭</span><span>什么</span></p>
+            <p>A boundary in the wrong place, such as <span class="nowrap" lang="zh-Hans">妈凭</span>, is cut again into dictionary words.</p>
+          </div>
+        </div>
+        <dl class="details">
+          <div><dt>Per book</dt><dd>An overview, every character and word with its count, and totals for each section. Untick front and back matter.</dd></div>
+          <div><dt>Names</dt><dd>Suggested words lists likely names and terms the segmenter split. Apply them, or force a word of your own.</dd></div>
+          <div><dt>Export</dt><dd>Frequency CSVs and a full JSON report, from the window or from <code>hanstat-cli</code>.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="feature shell" aria-labelledby="know">
+      <p class="entry"><span class="entry-hanzi" lang="zh-Hans">知</span><span lang="zh-Latn-pinyin">zhī</span><span>to know</span></p>
+      <div class="feature-body">
+        <h2 id="know">Measured against what you know</h2>
+        <p class="feature-lede">Young and mature Anki cards count as known. So do the levels you tick, the word lists you import and the words you mark. Your Anki collection is only read, never changed.</p>
+        <div class="vocab" role="img" aria-label="Words in each bundled list: HSK 3.0 of 2025 10,896; HSK 3.0 of 2021 10,959; HSK 2.0 4,995; TOCFL 7,496.">
+          <div class="vocab-row"><span>HSK 3.0 <small>2025</small></span><div class="vocab-bar" data-levels="300,197,491,990,1579,1777,5562"></div><span>10,896</span></div>
+          <div class="vocab-row"><span>HSK 3.0 <small>2021</small></span><div class="vocab-bar" data-levels="506,750,949,973,1058,1120,5603"></div><span>10,959</span></div>
+          <div class="vocab-row"><span>HSK 2.0</span><div class="vocab-bar" data-levels="150,151,297,598,1300,2499"></div><span>4,995</span></div>
+          <div class="vocab-row"><span>TOCFL</span><div class="vocab-bar" data-levels="184,269,392,503,1128,2287,2733"></div><span>7,496</span></div>
+        </div>
+        <p class="caption">Words in each bundled list, split by level. The last HSK 3.0 segment is levels 7–9.</p>
+        <table class="bands">
+          <caption class="visually-hidden">Difficulty ratings</caption>
+          <thead><tr><th scope="col">Running words known</th><th scope="col">Difficulty</th><th scope="col">What to expect</th></tr></thead>
+          <tbody>
+            <tr class="easy"><td>98% and up</td><th scope="row">Easy</th><td>Read without a dictionary</td></tr>
+            <tr class="moderate"><td>95–98%</td><th scope="row">Moderate</th><td>Occasional look-ups</td></tr>
+            <tr class="challenging"><td>90–95%</td><th scope="row">Challenging</th><td>Frequent look-ups</td></tr>
+            <tr class="hard"><td>80–90%</td><th scope="row">Hard</th><td>Look-ups in most sentences</td></tr>
+            <tr class="very-hard"><td>Under 80%</td><th scope="row">Very hard</th><td>Several unknowns per sentence</td></tr>
+          </tbody>
+        </table>
+        <dl class="details">
+          <div><dt>Books you’ve read</dt><dd>Mark a book read and the words it used often count as known from then on.</dd></div>
+          <div><dt>Writing style</dt><dd>Optionally, a local AI model rates how hard the prose is beyond its words. Books never leave your computer.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="feature shell" aria-labelledby="choose">
+      <p class="entry"><span class="entry-hanzi" lang="zh-Hans">选</span><span lang="zh-Latn-pinyin">xuǎn</span><span>to choose</span></p>
+      <div class="feature-body">
+        <h2 id="choose">What to read next</h2>
+        <p class="feature-lede">The reading path puts the books in your library in order, from the easiest for you to the hardest. Series stay in order.</p>
+        <figure class="road">
+          <svg viewBox="0 0 900 236" role="img" aria-label="其实地上本没有路，走的人多了，也便成了路。">
+            <defs>
+              <path id="road-text" d="M18 186 C 190 186 250 92 430 104 S 690 122 884 26"/>
+              <linearGradient id="road-fill" x1="0" x2="1"><stop offset="0" stop-color="var(--green)"/><stop offset=".3" stop-color="var(--teal)"/><stop offset=".55" stop-color="var(--yellow)"/><stop offset=".78" stop-color="var(--peach)"/><stop offset="1" stop-color="var(--red)"/></linearGradient>
+            </defs>
+            <path class="road-line" d="M18 210 C 190 210 250 116 430 128 S 690 146 884 50" stroke="url(#road-fill)"/>
+            <text lang="zh-Hans" fill="url(#road-fill)"><textPath href="#road-text" textLength="886">其实地上本没有路，走的人多了，也便成了路。</textPath></text>
+          </svg>
+          <figcaption>“There was no road to begin with. Many people walked there, and it became one.” Lu Xun, <cite lang="zh-Hans">故乡</cite></figcaption>
+        </figure>
+        <dl class="details">
+          <div><dt>Learn while reading</dt><dd>You study nothing beforehand. Each book teaches the words it uses often, and the next one is chosen so its first chapters are as easy as they can be.</dd></div>
+          <div><dt>Study before each book</dt><dd>Lists the words to learn until you know 95% of a book’s running words, picked so they make later books easier too. Save a list for Anki.</dd></div>
+          <div><dt>Library</dt><dd>Length, known words, difficulty and reading time for every book, in columns you can filter, reorder and add to.</dd></div>
+          <div><dt>DuChinese</dt><dd>Browse graded stories, courses and articles, see how much you’d know, and import them as EPUBs with translations and native audio.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="feature shell" aria-labelledby="read">
+      <p class="entry"><span class="entry-hanzi" lang="zh-Hans">读</span><span lang="zh-Latn-pinyin">dú</span><span>to read</span></p>
+      <div class="feature-body">
+        <h2 id="read">A reader made for study</h2>
+        <p class="feature-lede">Read across one or two pages, or in vertical columns, in any font you have installed. Hold <kbd>Shift</kbd> over a word to look it up in your own Yomitan dictionaries.</p>
+        <div class="lookup">
+          <p class="lookup-line" lang="zh-Hans">远近横着几个<mark>萧索</mark>的荒村，没有一些活气。</p>
+          <div class="popup">
+            <div class="popup-head">
+              <p lang="zh-Hans">萧索 <span lang="zh-Latn-pinyin">xiāo suǒ</span></p>
+              <p class="popup-actions" aria-label="Add to Anki, mark known"><span title="Add to Anki">+</span><span title="Mark known">✓</span></p>
+            </div>
+            <p class="popup-dict">CC-CEDICT</p>
+            <ol><li>bleak</li><li>desolate</li><li>melancholy</li></ol>
+          </div>
+        </div>
+        <dl class="details">
+          <div><dt>Anki cards</dt><dd>One click adds the word, its sentence and spoken audio through AnkiConnect. Another marks it known.</dd></div>
+          <div><dt>Highlighting</dt><dd>Underline the words you don’t know, or colour every word by its status in Anki.</dd></div>
+          <div><dt>Translation</dt><dd>Right-click a sentence for an English translation. It runs offline after one download.</dd></div>
+          <div><dt>Search and quotes</dt><dd>Search the whole book without losing your place. Export a passage as a picture.</dd></div>
+        </dl>
+        <h3>Sixteen page themes</h3>
+        <ul class="themes" id="themes"></ul>
+      </div>
+    </section>
+
+    <section class="feature shell" aria-labelledby="listen">
+      <p class="entry"><span class="entry-hanzi" lang="zh-Hans">听</span><span lang="zh-Latn-pinyin">tīng</span><span>to listen</span></p>
+      <div class="feature-body">
+        <h2 id="listen">Hear it as you read</h2>
+        <p class="feature-lede">Choose <strong>Play from here</strong> and the book is read aloud. The sentence you hear is highlighted, and the pages turn with it.</p>
+        <div class="spoken">
+          <p lang="zh-Hans">阿！这不是我二十年来时时记得的故乡？<mark>我所记得的故乡全不如此。</mark>我的故乡好得多了。</p>
+          <ul class="keys">
+            <li><kbd>Ctrl</kbd> <kbd>←</kbd> <span>Back a sentence</span></li>
+            <li><kbd>K</kbd> <span>Pause</span></li>
+            <li><kbd>Ctrl</kbd> <kbd>→</kbd> <span>Next sentence</span></li>
+            <li><b>0.5×–2×</b> <span>Speed</span></li>
+          </ul>
+        </div>
+        <dl class="details">
+          <div><dt>On your graphics card</dt><dd>Qwen3-TTS runs free and offline after one download, with voices you can design by describing them. It needs about 3.6 GB of graphics memory.</dd></div>
+          <div><dt>Or Azure</dt><dd>Use Azure neural voices with your own Speech key.</dd></div>
+          <div><dt>Audiobooks</dt><dd>Make a chapter or a whole book ahead of time. Export M4B or Opus with chapters, the cover and SRT subtitles.</dd></div>
+          <div><dt>Take it with you</dt><dd>An <code>.hbook</code> package moves a book’s recordings, and the book, to another computer.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="feature shell" aria-labelledby="record">
+      <p class="entry"><span class="entry-hanzi" lang="zh-Hans">记</span><span lang="zh-Latn-pinyin">jì</span><span>to record</span></p>
+      <div class="feature-body">
+        <h2 id="record">See your reading add up</h2>
+        <p class="feature-lede">The reader times you as you go: characters read, your speed, and the time left in the chapter and the book. Reading times everywhere use your own pace.</p>
+        <div class="goal">
+          <div class="rings" role="img" aria-label="The daily goal ring goes from red through orange and yellow to green as the goal is met.">
+            <div class="ring" style="--done:15;--ring:color-mix(in srgb,var(--fill-red) 67%,var(--fill-peach))"><span>15%</span></div>
+            <div class="ring" style="--done:45;--ring:var(--fill-peach)"><span>45%</span></div>
+            <div class="ring" style="--done:75;--ring:var(--fill-yellow)"><span>75%</span></div>
+            <div class="ring" style="--done:100;--ring:var(--fill-green)"><span>100%</span></div>
+          </div>
+          <div class="mascot">
+            <p class="bubble" id="bubble" lang="zh-Hans" role="status">再读一页吧！</p>
+            <button class="sprite" id="sprite" type="button" aria-label="Hear from the mascot"></button>
+          </div>
+        </div>
+        <p class="caption">The daily goal’s ring turns green when you get there. The flautist cheers you on; click him.</p>
+        <dl class="details">
+          <div><dt>Goals and streaks</dt><dd>A daily goal in minutes or characters, with a streak. Listening can count too.</dd></div>
+          <div><dt>Library Stats</dt><dd>A calendar and charts by year, month, week or day, and your running total of characters read.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="feature download shell" id="download" aria-labelledby="get">
+      <p class="entry"><span class="entry-hanzi" lang="zh-Hans">得</span><span lang="zh-Latn-pinyin">dé</span><span>to get</span></p>
+      <div class="feature-body">
+        <h2 id="get">Download hanstat</h2>
+        <p class="feature-lede">These links always fetch the latest release<span data-release hidden>, now <a data-version href="https://github.com/caocaochan/hanstat/releases/latest"></a></span>. The first start downloads the Chinese segmenters, about 80 MB.</p>
+        <ul class="platforms">
+          <li>
+            <div><h3>Windows</h3><p>x64 <span data-size="hanstat-x86_64-pc-windows-msvc.zip"></span></p></div>
+            <p>Unzip and run <code>hanstat.exe</code>. It isn’t code-signed, so SmartScreen may ask you to confirm the first run.</p>
+            <a class="button" href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-x86_64-pc-windows-msvc.zip">Download .zip<span class="visually-hidden"> for Windows</span></a>
+          </li>
+          <li>
+            <div><h3>macOS</h3><p>Apple Silicon, 11+ <span data-size="hanstat-aarch64-apple-darwin.zip"></span></p></div>
+            <p>Unzip and move <code>hanstat.app</code> to Applications. It isn’t notarised: allow it under System Settings → Privacy &amp; Security → Open Anyway.</p>
+            <a class="button" href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-aarch64-apple-darwin.zip">Download .zip<span class="visually-hidden"> for macOS</span></a>
+          </li>
+          <li>
+            <div><h3>Linux</h3><p>x86-64 <span data-size="hanstat-x86_64-linux.flatpak"></span></p></div>
+            <p><code>flatpak install --user hanstat-x86_64-linux.flatpak</code> Brings its own Chinese fonts.</p>
+            <a class="button" href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-x86_64-linux.flatpak">Download .flatpak<span class="visually-hidden"> for Linux</span></a>
+          </li>
+        </ul>
+        <p class="caption">hanstat updates itself on Windows and macOS. On Linux, install the newer Flatpak the same way.</p>
+        <ul class="more-links">
+          <li><a href="https://github.com/caocaochan/hanstat/releases/latest">Release notes</a></li>
+          <li><a href="https://github.com/caocaochan/hanstat/blob/main/CHANGELOG.md">Full changelog</a></li>
+          <li><a href="https://github.com/caocaochan/hanstat">Source code</a></li>
+          <li><a href="https://ankiweb.net/shared/info/194815963">Hanstat TTS for Anki</a></li>
+          <li><a href="https://github.com/caocaochan/hanstat/issues">Report a problem</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <p>MIT or Apache-2.0. The mascot is unofficial fan art of <span lang="zh-Hans">魏无羡</span> from <span lang="zh-Hans">墨香铜臭</span>’s <cite lang="zh-Hans">《魔道祖师》</cite>. Book type: <a href="./LXGWWenKai-LICENSE.txt">LXGW WenKai</a>.</p>
+    <p><a href="../">CaoCao projects</a> <a href="https://github.com/caocaochan">GitHub</a></p>
+  </footer>
+</body>
+</html>
