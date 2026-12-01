@@ -1,5 +1,5 @@
 /* Catppuccin 1.8.0. Accents named --red, --mauve … are safe for text; --fill-* are for marks.
-   They differ only in Latte, whose accents are darkened for text as in hanstat's own palette. */
+   They differ only in Latte, whose accents are darkened for text as in the app's own palette. */
 :root {
   color-scheme: dark;
   --rosewater: #f5e0dc; --pink: #f5c2e7; --mauve: #cba6f7; --red: #f38ba8; --peach: #fab387;
@@ -8,7 +8,7 @@
   --surface2: #585b70; --surface1: #45475a; --surface0: #313244;
   --base: #1e1e2e; --mantle: #181825; --crust: #11111b;
   --fill-mauve: var(--mauve); --fill-red: var(--red); --fill-peach: var(--peach); --fill-yellow: var(--yellow);
-  --fill-green: var(--green); --fill-teal: var(--teal); --fill-lavender: var(--lavender);
+  --fill-green: var(--green); --fill-teal: var(--teal); --fill-lavender: var(--lavender); --fill-blue: var(--blue);
   --on-accent: var(--crust);
 
   --display: 'Instrument Serif', Georgia, serif;
@@ -41,11 +41,11 @@
   --surface2: #acb0be; --surface1: #bcc0cc; --surface0: #ccd0da;
   --base: #eff1f5; --mantle: #e6e9ef; --crust: #dce0e8;
   --fill-mauve: #8839ef; --fill-red: #d20f39; --fill-peach: #fe640b; --fill-yellow: #df8e1d;
-  --fill-green: #40a02b; --fill-teal: #179299; --fill-lavender: #7287fd;
+  --fill-green: #40a02b; --fill-teal: #179299; --fill-lavender: #7287fd; --fill-blue: #1e66f5;
   --on-accent: #eff1f5;
 }
 
-/* Subset of the face hanstat bundles for book titles, for web delivery only. */
+/* Subset of the face the app bundles for book titles, for web delivery only. */
 @font-face {
   font-family: 'LXGW WenKai';
   src: url('./wenkai-subset.woff2') format('woff2');
@@ -182,10 +182,10 @@ main:focus-visible { outline: 0; }
   align-items: center;
   gap: 0.8rem;
   margin-bottom: 1.4rem;
-  font-size: 1.45rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
+
+.lockup-name { font-size: 2.35rem; line-height: 1; }
+.lockup-pinyin { align-self: flex-end; padding-bottom: 0.65rem; color: var(--muted); font-size: 1.1rem; line-height: 1; }
 
 h1, h2 { color: var(--rosewater); font-family: var(--display); font-weight: 400; text-wrap: balance; }
 h1 { font-size: clamp(3rem, 6.2vw, 4.9rem); line-height: 0.98; letter-spacing: -0.03em; }
@@ -336,11 +336,21 @@ figcaption, .caption { margin-top: 0.8rem; color: var(--muted); font-size: 0.9re
   line-height: 1;
 }
 
+/* Lit from below, like the icon. */
+.entry-hanzi.firefly {
+  background-image: radial-gradient(circle at 50% 92%, var(--fill-yellow) 8%, var(--fill-blue) 62%, var(--fill-lavender));
+  filter: drop-shadow(0 0.6rem 1.3rem color-mix(in srgb, var(--fill-yellow) 38%, transparent));
+}
+
 .feature-body { min-width: 0; }
 h2 { font-size: clamp(2.2rem, 4vw, 3.1rem); line-height: 1.08; letter-spacing: -0.02em; }
 h3 { font-size: 1.05rem; }
 .feature-lede { max-width: 44rem; margin-top: 0.9rem; color: var(--subtext); font-size: 1.08rem; text-wrap: pretty; }
 .feature-lede strong { color: var(--text); }
+
+.source { margin: 1.8rem 0 0; }
+.source p { font-size: clamp(1.4rem, 3vw, 1.95rem); line-height: 1.6; text-wrap: balance; }
+.source footer { max-width: 44rem; margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
 
 .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-top: 2.2rem; }
 .details:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap-inline: 2rem; }
