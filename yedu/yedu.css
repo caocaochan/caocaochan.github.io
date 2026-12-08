@@ -314,6 +314,13 @@ h1 em { color: var(--mauve); }
 .home img { display: block; width: 100%; height: auto; border: 1px solid var(--surface1); border-radius: 0.9rem; }
 figcaption, .caption { margin-top: 0.8rem; color: var(--muted); font-size: 0.9rem; }
 
+/* Screenshots inside features */
+.shot { margin-top: 2.2rem; }
+.shot img, .phones img { display: block; width: 100%; height: auto; border: 1px solid var(--surface1); border-radius: 0.9rem; }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.8rem, 2.5vw, 1.8rem); max-width: 52rem; margin-top: 2.2rem; }
+.phones img { border-radius: 1.4rem; }
+@media (max-width: 34rem) { .phones { grid-template-columns: minmax(0, 1fr); max-width: 20rem; } }
+
 /* Features */
 .feature {
   display: grid;
@@ -461,6 +468,7 @@ h3:has(+ .themes) { margin-top: 2.4rem; }
 .platforms li:last-child { border-bottom: 1px solid var(--surface0); }
 .platforms h3 { font-size: 1.3rem; line-height: 1.3; }
 .platforms p { color: var(--subtext); font-size: 0.95rem; }
+.platforms code { overflow-wrap: anywhere; }
 .platforms div p { color: var(--muted); font-size: 0.88rem; }
 [data-size] { display: block; font-variant-numeric: tabular-nums; }
 .more-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin-top: 1.8rem; }

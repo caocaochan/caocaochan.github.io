@@ -19,6 +19,7 @@ const THEMES = [
   ['Catppuccin Latte', '#dce0e8', '#eff1f5', '#4c4f69', '#1e66f5'],
   ['Rosé Pine Dawn', '#f2e9e1', '#faf4ed', '#464261', '#286983'],
   ['Gruvbox Light', '#ebdbb2', '#fbf1c7', '#3c3836', '#076678'],
+  ['Paper (dark)', '#211713', '#2c1f1b', '#ede6d3', '#d4ad75'],
   ['Solarized Dark', '#073642', '#002b36', '#839496', '#268bd2'],
   ['Catppuccin Frappé', '#232634', '#303446', '#c6d0f5', '#8caaee'],
   ['Catppuccin Macchiato', '#181926', '#24273a', '#cad3f5', '#8aadf4'],
@@ -221,7 +222,10 @@ function pickPlatform() {
   const button = $('hero-download');
   const base = 'https://github.com/caocaochan/hanstat/releases/latest/download/';
 
-  if (/Android|iPhone|iPad/.test(agent)) {
+  if (/Android/.test(agent)) {
+    button.href = `${base}hanstat-android.apk`;
+    button.textContent = 'Download for Android';
+  } else if (/iPhone|iPad/.test(agent)) {
     button.href = '#download';
     button.textContent = 'Downloads';
     $('all-platforms').hidden = true;
@@ -229,7 +233,7 @@ function pickPlatform() {
     button.href = `${base}hanstat-aarch64-apple-darwin.zip`;
     button.textContent = 'Download for macOS';
   } else if (/Linux/.test(agent)) {
-    button.href = `${base}hanstat-x86_64-linux.flatpak`;
+    button.href = `${base}hanstat.flatpakref`;
     button.textContent = 'Download for Linux';
   }
 }
