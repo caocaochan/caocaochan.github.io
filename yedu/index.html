@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1e1e2e">
-  <meta name="description" content="夜读 (Yedu), formerly hanstat, counts the characters and words of Chinese and Korean EPUB and TXT books, measures them against what you know, and gives you a place to read them. Windows, macOS, Linux and Android.">
+  <meta name="description" content="夜读 (Yedu), formerly hanstat, counts the characters and words of Chinese and Korean EPUB and TXT books, measures them against what you know, and gives you a place to read them. Windows, macOS, Linux, Android and E-Ink.">
   <meta property="og:title" content="夜读 (Yedu)">
-  <meta property="og:description" content="How hard is this Chinese book for you?">
+  <meta property="og:description" content="How hard is this book for you?">
   <meta property="og:image" content="https://caocaochan.github.io/yedu/home.webp">
   <title>夜读 (Yedu) · CaoCao</title>
   <link rel="icon" type="image/png" href="./icon.png">
@@ -50,7 +50,7 @@
       <div class="hero-copy">
         <p class="lockup"><img src="./icon.png" width="64" height="64" alt=""> <span class="lockup-name" lang="zh-Hans">夜读</span> <span class="lockup-pinyin" lang="zh-Latn-pinyin">Yèdú</span></p>
         <h1 id="page-title">How hard is this book for <em>you?</em></h1>
-        <p class="lede"><span lang="zh-Hans">夜读</span> counts the characters and words of Chinese and Korean books, measures them against what you know, and gives you a place to read them, on your computer or your phone.</p>
+        <p class="lede"><span lang="zh-Hans">夜读</span> counts the characters and words of Chinese and Korean books, measures them against what you know, and gives you a place to read them, on your computer, phone or e-reader.</p>
         <div class="hero-actions">
           <a class="button" id="hero-download" href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-x86_64-pc-windows-msvc.zip">Download for Windows</a>
           <a class="text-link" id="all-platforms" href="#download">All platforms</a>
@@ -97,7 +97,7 @@
     </section>
 
     <figure class="home shell">
-      <img src="./home.webp" width="2000" height="1154" loading="lazy" alt="夜读’s Home page: the book being read with its cover, chapter, progress and time left, today’s reading with the streak, and the covers of recently read books">
+      <img src="./home.webp" width="2000" height="1156" loading="lazy" alt="夜读’s Home page: the book being read with its cover, difficulty, progress and time left, today’s reading with the daily goal ring and streak, and the covers of recently read books">
       <figcaption>Home opens on the book you’re reading, how long it has left, and today’s reading.</figcaption>
     </figure>
 
@@ -130,9 +130,9 @@
           </div>
         </div>
         <dl class="details">
-          <div><dt>Per book</dt><dd>An overview, every character and word with its count, and totals for each section. Untick front and back matter.</dd></div>
+          <div><dt>Per book</dt><dd>An overview with a cumulative coverage curve, every character and word with its count, and totals for each section. Untick front and back matter.</dd></div>
           <div><dt>Names</dt><dd>Suggested words lists likely names and terms the segmenter split. Apply them, or force a word of your own.</dd></div>
-          <div><dt>Export</dt><dd>Frequency CSVs and a full JSON report, from the window or from <code>hanstat-cli</code>.</dd></div>
+          <div><dt>Export</dt><dd>Book analysis report PNGs, frequency CSVs, unknown word lists and a full JSON report, from the window or from <code>hanstat-cli</code>.</dd></div>
         </dl>
       </div>
     </section>
@@ -141,7 +141,7 @@
       <p class="entry"><span class="entry-hanzi" lang="zh-Hans">知</span><span lang="zh-Latn-pinyin">zhī</span><span>to know</span></p>
       <div class="feature-body">
         <h2 id="know">Measured against what you know</h2>
-        <p class="feature-lede">Young and mature Anki cards count as known. So do the levels you tick, the word lists you import and the words you mark. Your Anki collection is only read, never changed.</p>
+        <p class="feature-lede">Young and mature Anki cards count as known, with separate setups for Chinese and Korean. So do the levels you tick, the word lists you import and the words you mark. Your Anki collection is only read, never changed.</p>
         <div class="vocab" role="img" aria-label="Words in each bundled list: HSK 3.0 of 2025 10,896; HSK 3.0 of 2021 10,959; HSK 2.0 4,995; TOCFL 7,496.">
           <div class="vocab-row"><span>HSK 3.0 <small>2025</small></span><div class="vocab-bar" data-levels="300,197,491,990,1579,1777,5562"></div><span>10,896</span></div>
           <div class="vocab-row"><span>HSK 3.0 <small>2021</small></span><div class="vocab-bar" data-levels="506,750,949,973,1058,1120,5603"></div><span>10,959</span></div>
@@ -161,8 +161,8 @@
           </tbody>
         </table>
         <dl class="details">
-          <div><dt>Books you’ve read</dt><dd>Mark a book read and the words it used often count as known from then on.</dd></div>
-          <div><dt>Korean</dt><dd>The six NIKL curriculum levels stand in for HSK, and Korean books get their own library, path and statistics.</dd></div>
+          <div><dt>Books you’ve read</dt><dd>Mark a book read and the words it used often count as known from then on, or mark it read without adding its words.</dd></div>
+          <div><dt>Korean</dt><dd>The six NIKL curriculum levels stand in for HSK, and Korean books get their own library, path, Anki setup and statistics.</dd></div>
           <div><dt>Writing style</dt><dd>Optionally, a local AI model rates how hard the prose is beyond its words. Books never leave your computer.</dd></div>
         </dl>
       </div>
@@ -186,12 +186,12 @@
         </figure>
         <dl class="details">
           <div><dt>Learn while reading</dt><dd>You study nothing beforehand. Each book teaches the words it uses often, and the next one is chosen so its first chapters are as easy as they can be.</dd></div>
-          <div><dt>Study before each book</dt><dd>Lists the words to learn until you know 95% of a book’s running words, picked so they make later books easier too. Save a list for Anki.</dd></div>
-          <div><dt>Library</dt><dd>Length, known words, difficulty and reading time for every book, in columns you can filter, reorder and add to.</dd></div>
-          <div><dt>Graded reading</dt><dd>Browse DuChinese, Slow Chinese and, for Korean, <span lang="ko">두루책방</span>. See how much you’d know, and import readings as EPUBs with their native audio.</dd></div>
+          <div><dt>Study before each book</dt><dd>Lists the words to learn until you reach your target coverage (or a fixed count per book), picked so they make later books easier too. Save a list for Anki.</dd></div>
+          <div><dt>Library</dt><dd>Length, known words, difficulty and reading time for every book, in resizable columns you can sort, filter and add to. Export an overview image of your collection.</dd></div>
+          <div><dt>Catalogues</dt><dd>Browse DuChinese, Slow Chinese, JJWXC and, for Korean, <span lang="ko">두루책방</span>. See how much you’d know, and import books as EPUBs with native audio where available.</dd></div>
         </dl>
         <figure class="shot">
-          <img src="./library.webp" width="2000" height="1154" loading="lazy" alt="The Library: a dozen Chinese books with covers, their length, the share of words known, difficulty and reading time, with read books ticked">
+          <img src="./library.webp" width="2000" height="1156" loading="lazy" alt="The Library: Chinese books with covers, their length, unique words, the share of words known, difficulty and estimated reading time, with difficulty filters and read books ticked">
           <figcaption>The Library rates every book against the words you know today.</figcaption>
         </figure>
       </div>
@@ -201,7 +201,7 @@
       <p class="entry"><span class="entry-hanzi" lang="zh-Hans">读</span><span lang="zh-Latn-pinyin">dú</span><span>to read</span></p>
       <div class="feature-body">
         <h2 id="read">A reader made for study</h2>
-        <p class="feature-lede">Read across one or two pages, or in vertical columns, in any font you have installed. Hold <kbd>Shift</kbd> over a word to look it up in your own Yomitan dictionaries.</p>
+        <p class="feature-lede">Read across one or two pages, scrolling, or in vertical columns, with East Asian line-breaking and punctuation spacing, in any Serif, Sans-serif or Kai font you have installed. Hold <kbd>Shift</kbd> over a word to look it up in your own Yomitan dictionaries.</p>
         <div class="lookup">
           <p class="lookup-line" lang="zh-Hans">远近横着几个<mark>萧索</mark>的荒村，没有一些活气。</p>
           <div class="popup">
@@ -214,17 +214,18 @@
           </div>
         </div>
         <dl class="details">
-          <div><dt>Anki cards</dt><dd>One click adds the word, its sentence and spoken audio through AnkiConnect. Another marks it known.</dd></div>
-          <div><dt>Highlighting</dt><dd>Underline the words you don’t know, or colour every word by its status in Anki.</dd></div>
-          <div><dt>Translation</dt><dd>Right-click a sentence for an English translation. It runs offline after one download.</dd></div>
-          <div><dt>Visual novel mode</dt><dd>Read one sentence, exchange or paragraph at a time on a card, horizontal or vertical.</dd></div>
-          <div><dt>Search and quotes</dt><dd>Search the whole book without losing your place. Save passages and bookmarks, or export a passage as a picture.</dd></div>
+          <div><dt>Dictionaries</dt><dd>Import your own Yomitan dictionaries with one-click updates, cascading cross-references, separable verbs, IPA and custom tone colours.</dd></div>
+          <div><dt>Anki cards</dt><dd>One click adds the word, its sentence and spoken audio through AnkiConnect, with separate Chinese and Korean templates. Another marks it known.</dd></div>
+          <div><dt>Highlighting</dt><dd>Underline the words you don’t know, or colour every word by its status in Anki, with per-status toggles.</dd></div>
+          <div><dt>Translation</dt><dd>Right-click a sentence for an English translation offline after one download. Imported translations stay blurred until clicked.</dd></div>
+          <div><dt>Visual novel mode</dt><dd>Read one sentence, exchange or paragraph at a time on a card, horizontal or vertical, with typewriter reveal, stage art and a backlog.</dd></div>
+          <div><dt>Search and quotes</dt><dd>Search the whole book without losing your place. Save passages and bookmarks with notes, or export a passage as a quote card.</dd></div>
         </dl>
         <figure class="shot">
-          <img src="./reader.webp" width="2000" height="1154" loading="lazy" alt="The reader in the Solarized Light theme set in LXGW WenKai, unknown words underlined, with the dictionary popup open on 稀疏 showing three dictionaries and how often the word occurs in this book and the library">
+          <img src="./reader.webp" width="2000" height="1156" loading="lazy" alt="The reader in the Solarized Light theme set in LXGW WenKai, unknown words underlined, with the dictionary popup open on 相提并论 showing tone-coloured pinyin, HSK badge, occurrence counts and three dictionaries">
           <figcaption>Unknown words are underlined. The popup also says how often a word turns up in this book and in the others.</figcaption>
         </figure>
-        <h3>Seventeen page themes</h3>
+        <h3>Seventeen page themes, plus your own</h3>
         <ul class="themes" id="themes"></ul>
       </div>
     </section>
@@ -245,9 +246,9 @@
         </div>
         <dl class="details">
           <div><dt>On your graphics card</dt><dd>Qwen3-TTS runs free and offline after one download, with voices you can design by describing them. It needs about 3.6 GB of graphics memory.</dd></div>
-          <div><dt>Or Azure</dt><dd>Use Azure neural voices with your own Speech key.</dd></div>
-          <div><dt>Audiobooks</dt><dd>Make a chapter or a whole book ahead of time. Export M4B or Opus with chapters, the cover and SRT subtitles.</dd></div>
-          <div><dt>Take it with you</dt><dd>An <code>.hbook</code> package moves a book’s recordings, and the book, to another computer.</dd></div>
+          <div><dt>Azure and native audio</dt><dd>Use Azure neural voices with your own Speech key, or play original chapter narration from DuChinese, Slow Chinese and <span lang="ko">두루책방</span>.</dd></div>
+          <div><dt>Audiobooks</dt><dd>Make a chapter or a whole book ahead of time. Export M4B, Opus or chaptered MP3 with chapters, the cover and SRT or VTT subtitles.</dd></div>
+          <div><dt>Take it with you</dt><dd>An <code>.hbook</code> package moves a book’s recordings, and the book, to another computer, phone or e-reader.</dd></div>
         </dl>
       </div>
     </section>
@@ -269,10 +270,10 @@
             <button class="sprite" id="sprite" type="button" aria-label="Hear from the mascot"></button>
           </div>
         </div>
-        <p class="caption">The daily goal’s ring turns green when you get there. The flautist cheers you on; click him.</p>
+        <p class="caption">The daily goal’s ring turns green when you get there. The flautist cheers you on with fireflies at night; click him.</p>
         <dl class="details">
-          <div><dt>Goals and streaks</dt><dd>A daily goal in minutes or characters, with a streak. Listening can count too.</dd></div>
-          <div><dt>Library Stats</dt><dd>A calendar and charts by year, month, week or day, and your running total of characters read.</dd></div>
+          <div><dt>Goals and streaks</dt><dd>A daily goal in minutes or characters, with historical goal tracking and a streak. Listening can count toward reading time and speed too.</dd></div>
+          <div><dt>Library Stats</dt><dd>A year heatmap, reading speed over time, cumulative characters read with book callouts, and charts by year, month, week or day.</dd></div>
         </dl>
       </div>
     </section>
@@ -280,27 +281,29 @@
     <section class="feature shell" aria-labelledby="carry">
       <p class="entry"><span class="entry-hanzi" lang="zh-Hans">携</span><span lang="zh-Latn-pinyin">xié</span><span>to carry</span></p>
       <div class="feature-body">
-        <h2 id="carry">On your phone too</h2>
-        <p class="feature-lede"><span lang="zh-Hans">夜读</span> for Android has the same analysis, Library and reader, running on the phone. Your books stay on it.</p>
+        <h2 id="carry">On your phone and e-reader too</h2>
+        <p class="feature-lede"><span lang="zh-Hans">夜读</span> for Android brings the same analysis, Library and typography to your phone, and a stripped-down E-Ink edition is built for e-readers. Sync keeps them in step with your computer.</p>
         <div class="phones">
           <figure>
-            <img src="./phone-home.webp" width="600" height="1269" loading="lazy" alt="Android Home: the book being read, today’s reading against the goal, the streak and recently read books">
+            <img src="./phone-home.webp" width="600" height="1269" loading="lazy" alt="Android Home: the book being read with estimated time left, today’s reading against the goal, the streak, recently read books and the mascot">
             <figcaption>Home</figcaption>
           </figure>
           <figure>
-            <img src="./phone-reader.webp" width="600" height="1269" loading="lazy" alt="The Android reader with unknown words underlined and the dictionary sheet open on a word">
-            <figcaption>Tap a word to look it up</figcaption>
+            <img src="./phone-reader.webp" width="600" height="1269" loading="lazy" alt="The Android reader with unknown words underlined, East Asian line-breaking, chapter progress and reader toolbar">
+            <figcaption>The reader</figcaption>
           </figure>
           <figure>
-            <img src="./phone-book.webp" width="600" height="1269" loading="lazy" alt="An Android book page: cover, length, words known, difficulty and reading time">
+            <img src="./phone-book.webp" width="600" height="1269" loading="lazy" alt="An Android book page: cover, vocabulary coverage, book progress, characters, unknown words, time read and book analysis">
             <figcaption>A book’s difficulty for you</figcaption>
           </figure>
         </div>
         <dl class="details">
-          <div><dt>Dictionaries and Anki</dt><dd>Your Yomitan dictionaries in a sheet. AnkiDroid cards count as known, and + adds new ones.</dd></div>
-          <div><dt>The desktop’s reader</dt><dd>Pages, scrolling or vertical columns, all seventeen themes, your own fonts, and visual novel mode.</dd></div>
-          <div><dt>Stats and goals</dt><dd>Reading activity, the daily goal and streak, the collection chart, and the mascot on Home.</dd></div>
-          <div><dt>Graded reading</dt><dd>DuChinese, Slow Chinese and <span lang="ko">두루책방</span> import straight to the phone, with their audio.</dd></div>
+          <div><dt>Dictionaries and Anki</dt><dd>Starter dictionaries and your own Yomitan zips with cascading lookups, IPA and one-tap updates. AnkiDroid cards count as known, and + adds new ones with audio.</dd></div>
+          <div><dt>Full reader parity</dt><dd>Pages, scrolling or vertical columns, East Asian typography, all seventeen themes plus custom themes, your own fonts, visual novel mode and Read aloud.</dd></div>
+          <div><dt>Local Wi-Fi sync</dt><dd>Pair once by QR code — or a 3-word pairing code on camera-less e-readers — and places, sessions, saved passages, vocabulary, columns and goals sync over local Wi-Fi.</dd></div>
+          <div><dt>Dropbox cloud sync</dt><dd>Optionally connect a private Dropbox App Folder so devices stay in sync even when your computer is off, with opt-in book file syncing.</dd></div>
+          <div><dt>E-Ink edition</dt><dd>A smaller APK tuned for e-readers like Boox: pure black-and-white contrast, zero animations, monochrome highlights, tap zones, hardware page-turn keys, anti-ghosting refresh and paginated lists.</dd></div>
+          <div><dt>Catalogues and stats</dt><dd>DuChinese, Slow Chinese, JJWXC and <span lang="ko">두루책방</span> import straight to the phone, alongside full Book analysis, Reading path, year heatmap and the mascot.</dd></div>
         </dl>
       </div>
     </section>
@@ -331,8 +334,13 @@
             <p>Open the APK and allow your browser to install apps. For 32-bit phones take the <a href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-android-armeabi-v7a.apk">armeabi-v7a</a> APK, for Chromebooks the <a href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-android-x86_64.apk">x86-64</a> one.</p>
             <a class="button" href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-android.apk">Download .apk<span class="visually-hidden"> for Android</span></a>
           </li>
+          <li>
+            <div><h3>Android (E-Ink)</h3><p>Android 10+ <span data-size="yedu-ereader.apk"></span></p></div>
+            <p>Smaller, monochrome build for E-Ink e-readers like Boox, with hardware page-turn keys and 3-word Wi-Fi pairing. For 32-bit e-readers take the <a href="https://github.com/caocaochan/hanstat/releases/latest/download/yedu-ereader-armeabi-v7a.apk">armeabi-v7a</a> APK.</p>
+            <a class="button" href="https://github.com/caocaochan/hanstat/releases/latest/download/yedu-ereader.apk">Download .apk<span class="visually-hidden"> for Android E-Ink</span></a>
+          </li>
         </ul>
-        <p class="caption">The files keep the app’s old name, hanstat. <span lang="zh-Hans">夜读</span> updates itself on Windows and macOS, and the Android app offers each new release when it starts. On Linux, updates come through Flatpak.</p>
+        <p class="caption">The desktop and standard Android files keep the app’s old name, hanstat. <span lang="zh-Hans">夜读</span> updates itself on Windows and macOS, and the Android apps offer each new release when they start. On Linux, updates come through Flatpak.</p>
         <ul class="more-links">
           <li><a href="https://github.com/caocaochan/hanstat/releases/latest">Release notes</a></li>
           <li><a href="https://github.com/caocaochan/hanstat/blob/main/CHANGELOG.md">Full changelog</a></li>
