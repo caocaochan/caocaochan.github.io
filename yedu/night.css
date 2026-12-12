@@ -1,0 +1,344 @@
+/* Catppuccin Mocha */
+@font-face {
+  font-family: Outfit;
+  src: url(outfit.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --mantle: #181825;
+  --base: #1e1e2e;
+  --crust: #11111b;
+  --surface: #313244;
+  --line: #45475a;
+  --text: #cdd6f4;
+  --subtle: #bac2de;
+  --muted: #a6adc8;
+  --white: #eff1f5;
+  --lavender: #b4befe;
+  --mauve: #cba6f7;
+  --pink: #f5c2e7;
+  --gold: #f9e2af;
+  --teal: #94e2d5;
+}
+
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+body {
+  font: 400 1rem/1.55 Outfit, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--base);
+}
+a { text-decoration: none; color: inherit }
+a:hover, button:hover { color: var(--mauve) }
+button {
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+.skip:not(:focus) { position: absolute; clip-path: inset(100%) }
+.skip:focus { display: block; padding: 1rem }
+.symbols { position: absolute; width: 0; height: 0 }
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wrap { width: min(84%, 76rem); margin-inline: auto }
+header, footer, .downloads { background: var(--mantle) }
+.bar, nav, .logo, .github, .actions, .button, .eyebrow, .more, footer .wrap,
+.toolbar, .languages, #save, #export, .collection { display: flex; align-items: center }
+.bar {
+  min-height: 5rem;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.logo { font-size: 1.7rem; font-weight: 680; letter-spacing: -.035em; color: var(--white); gap: .6rem }
+.logo span {
+  font: 500 .71em/1 "Microsoft YaHei", "PingFang SC", sans-serif;
+  letter-spacing: .06em;
+  color: var(--mauve);
+  margin-top: .15em;
+}
+nav { gap: clamp(1.25rem, 3vw, 3.125rem); font-weight: 450; margin-right: 2rem }
+nav a { padding-block: .75rem }
+.github {
+  gap: .56rem;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  padding: .5rem 1rem;
+  border-radius: .7rem;
+  font-size: .96rem;
+  color: var(--white);
+}
+.github svg { width: 1.22rem; height: 1.22rem }
+.github .icon { width: 1rem; height: 1rem; color: var(--muted) }
+#menu { display: none }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(34rem, 44.45vw, 52rem);
+  display: grid;
+  align-items: center;
+  background: var(--base);
+}
+.scene {
+  position: absolute;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% center;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #1e1e2e66 0%, #1e1e2e88 30%, transparent 58%);
+}
+.hero .wrap { padding-block: 4rem 4.5rem }
+.eyebrow {
+  color: var(--mauve);
+  font-size: .81rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  gap: .7rem;
+}
+.eyebrow svg { width: 1.5rem; height: 1.3rem; color: var(--gold) }
+h1, h2, h3 { color: var(--white); line-height: 1.12; font-weight: 620; letter-spacing: -.022em }
+h1 {
+  font-size: clamp(3.55rem, 5.38vw, 5.125rem);
+  line-height: 1.065;
+  font-weight: 660;
+  letter-spacing: -.03em;
+  word-spacing: .028em;
+  margin-block: 1.25rem 1.4rem;
+}
+h1 span:first-of-type { color: var(--mauve) }
+h1 span:last-of-type { color: var(--pink) }
+.intro {
+  max-width: min(37vw, 31rem);
+  font-size: clamp(1.125rem, 1.45vw, 1.32rem);
+  color: var(--text);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.actions { margin-top: 2.15rem; flex-wrap: wrap; gap: 1rem }
+.button {
+  gap: .65rem;
+  justify-content: center;
+  padding: .9rem 1.5rem;
+  min-height: 3.5rem;
+  font-size: 1.065rem;
+  line-height: 1.2;
+  font-weight: 570;
+  border: 1px solid #bac2de66;
+  border-radius: .8rem;
+  background: #1e1e2eaa;
+  color: var(--white);
+}
+.primary { background: var(--mauve); border-color: var(--mauve); color: var(--crust) }
+.github:hover, .button:hover { border-color: var(--lavender); background: var(--surface); color: var(--white) }
+.primary:hover { color: var(--crust); background: var(--pink); border-color: var(--pink) }
+
+#features { border-block: 1px solid var(--surface); background: var(--mantle) }
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-block: clamp(2.7rem, 4vw, 4rem);
+}
+.benefits article { padding-inline: clamp(1.5rem, 2.9vw, 3rem); border-left: 1px solid var(--surface) }
+.benefits article:first-child { padding-left: 0; border: 0 }
+.benefits article:last-child { padding-right: 0 }
+.benefits img { width: 3.5rem; height: 3.5rem; display: block; margin-left: -.18rem }
+.benefits h2 { font-size: clamp(1.26rem, 1.6vw, 1.52rem); letter-spacing: -.015em; margin: 1rem 0 .65rem }
+.benefits p { color: var(--subtle); max-width: 28ch; text-wrap: pretty }
+
+.block { padding-block: clamp(4rem, 7vw, 7rem) }
+.block h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-top: 1rem }
+.subtitle { margin-top: 1.1rem; font-size: 1.15rem; color: var(--subtle); text-wrap: pretty }
+.sample {
+  margin-top: 2.5rem;
+  border-radius: 1.25rem;
+  background: var(--mantle);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.collection { overflow-wrap: anywhere }
+.toolbar, .collection {
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 3vw, 2.75rem);
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: #31324466;
+}
+.toolbar { border-bottom: 1px solid var(--surface) }
+.languages { gap: .25rem; padding: .25rem; background: var(--crust); border-radius: .75rem }
+.languages button { padding: .4rem 1rem; border-radius: .55rem; font-weight: 500 }
+.languages button[aria-pressed=true] { background: var(--lavender); color: var(--crust) }
+#translate, #export, #save { color: var(--lavender); font-weight: 500; gap: .5rem; padding-block: .5rem }
+#translate:hover, #export:hover, #save:hover, .more:hover { color: var(--pink) }
+.paper { display: grid; grid-template-columns: 2fr 1fr; gap: 4%; padding: clamp(1.5rem, 3.2vw, 3rem) }
+#story {
+  font: 400 clamp(1.4rem, 2.08vw, 2rem)/2 "Noto Serif SC", SimSun, serif;
+  color: var(--white);
+}
+#story:lang(ko) { font-family: "Noto Serif KR", "Malgun Gothic", serif; word-break: keep-all }
+#story button { border-radius: .22em; padding-inline: .04em; line-height: 1.58 }
+#story button:hover { background: var(--surface) }
+#story button[aria-pressed=true] { background: var(--mauve); color: var(--crust) }
+#story .saved { text-decoration: underline var(--teal); text-underline-offset: .22em }
+#translation { border-top: 1px solid var(--surface); padding-top: 1.125rem; margin-top: 1.25rem; color: var(--subtle) }
+.definition { align-self: start; padding: 1.5rem; border-radius: 1rem; background: var(--surface) }
+#entry { font-size: 1.7rem; margin-right: .4rem; color: var(--white) }
+#pronunciation { font-size: 1.13rem; color: var(--pink) }
+#meaning { margin: .35rem 0 .7rem; font-size: 1.12rem }
+#save[aria-pressed=true] { color: var(--teal) }
+#save[aria-pressed=true] svg { fill: currentColor }
+
+.split { display: grid; grid-template-columns: 38% 1fr; gap: 8% }
+.more { color: var(--mauve); margin-top: 1.5rem; gap: .35rem; width: fit-content }
+.systems article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .72rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--surface);
+}
+.systems article:first-of-type { padding-top: 0 }
+.systems article:last-of-type { border: 0; padding-bottom: 0 }
+.systems h3 { margin-bottom: .28rem; font-size: 1.35rem; letter-spacing: -.02em }
+.systems span { color: var(--muted); font-size: .93rem }
+.systems .button {
+  min-height: 2.75rem;
+  min-width: 7.7rem;
+  border-color: var(--line);
+  font-size: 1rem;
+  color: var(--mauve);
+  padding: .7rem;
+}
+.systems p, details p { grid-column: 1/-1; color: var(--subtle) }
+.systems p a { color: var(--lavender); text-decoration: underline; text-underline-offset: .2em }
+.systems p a:hover { color: var(--pink) }
+code { color: var(--text); font-size: .93em }
+details { border-bottom: 1px solid var(--line) }
+summary {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: center;
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--white);
+  padding-block: 1.4rem;
+}
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; color: var(--mauve); font-size: 1.6rem; line-height: 1 }
+details[open] summary::after { content: "−" }
+summary:hover { color: var(--mauve) }
+details p { padding-bottom: 1.45rem; line-height: 1.75 }
+footer .wrap { flex-wrap: wrap; padding-block: 2.25rem; gap: 1.5rem; color: var(--subtle) }
+footer .logo { font-size: 1.4rem; margin-right: auto }
+
+@media (min-width: 118rem) {
+  .scene {
+    max-width: 125rem;
+    justify-self: center;
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 92%, transparent);
+  }
+}
+
+@media (max-width: 68rem) {
+  .wrap { width: 89% }
+  .scene { object-position: 60% center }
+  .hero::before { background: linear-gradient(90deg, #1e1e2edd, #1e1e2ea6 40%, transparent 64%) }
+  .intro { max-width: 44vw }
+  .benefits article { padding-inline: 1.25rem }
+  .actions { gap: .75rem }
+  .actions .button { padding-inline: 1.1rem; font-size: 1rem }
+  .paper { grid-template-columns: 1.6fr 1fr }
+  .split { gap: 6% }
+}
+
+@media (max-width: 56rem) {
+  .bar { flex-wrap: wrap; min-height: 4.5rem }
+  .github { margin-left: auto; font-size: .9rem; padding: .45rem .8rem }
+  #menu { display: flex; order: 1; padding: .6rem; margin: 0 -.5rem 0 .8rem; font-size: 1.15rem }
+  nav { order: 2; width: 100%; justify-content: space-between; margin: 0; gap: .5rem }
+  .bar:has(#menu[aria-expanded=false]:not([hidden])) nav { display: none }
+  nav a { padding: 1rem 0 }
+  .hero { min-height: 31rem }
+  h1 { font-size: 6.4vw }
+  .hero .wrap { padding-block: 3rem }
+  .scene { object-position: 56% center }
+  .intro { max-width: 48vw }
+  .benefits { grid-template-columns: repeat(2, 1fr); gap: 2.25rem 6% }
+  .benefits article { padding: 0; border: none }
+  .benefits p { max-width: 36ch }
+  .split { grid-template-columns: 1fr; gap: 2.5rem }
+  .paper { grid-template-columns: 1fr; gap: 1.5rem }
+  .definition { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap }
+  #meaning { margin-bottom: 0 }
+}
+
+@media (max-width: 45rem) {
+  .wrap { width: calc(100% - 2.5rem) }
+  .logo { font-size: 1.4rem; gap: .45rem }
+  .logo img { width: 2rem; height: 2rem }
+  .github { border: none; padding-inline: 0 }
+  .github .icon { display: none }
+  nav { font-size: .9rem }
+  .hero { display: block; padding-bottom: 73vw }
+  .hero .wrap { padding-block: 2.7rem 0 }
+  .scene { height: 76vw; bottom: 0; object-position: 96% center; mask-image: linear-gradient(transparent, black 19%) }
+  .hero::before { display: none }
+  .eyebrow { font-size: .71rem }
+  h1 { font-size: min(11.45vw, 4.2rem); margin-block: 1rem }
+  .intro { max-width: 29rem; font-size: 1.06rem }
+  .actions { margin-top: 1.6rem; gap: .6rem }
+  .actions .button { padding-inline: .9rem; font-size: .95rem; min-height: 3rem; gap: .5rem }
+  .benefits { gap: 2rem 1.45rem }
+  .benefits h2 { font-size: 1.15rem; margin: .8rem 0 .55rem }
+  .benefits img { width: 2.9rem; height: 2.9rem }
+  .benefits p, .toolbar, .collection { font-size: .93rem }
+  .subtitle { font-size: 1.05rem }
+  .toolbar, .collection { gap: .5rem; padding: .8rem }
+  .languages button { padding-inline: .65rem }
+  .paper, .definition { padding: 1.1rem }
+  .sample { margin-top: 1.7rem }
+  .systems .button { min-width: 6.5rem }
+  footer .wrap { gap: 1rem; font-size: .92rem }
+  footer .logo { width: 100% }
+}
+
+@media (max-width: 24rem) {
+  .wrap { width: calc(100% - 2rem) }
+  .actions .button { font-size: .88rem; padding-inline: .55rem; gap: .35rem }
+  .benefits { grid-template-columns: 1fr }
+  .benefits article { display: grid; column-gap: 1rem; grid-template-columns: auto 1fr }
+  .benefits img { grid-row: span 2 }
+  .benefits h2 { margin-top: 0 }
+  .languages button { padding-inline: .45rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  a, button { transition: color .16s, background-color .16s, border-color .16s }
+}
