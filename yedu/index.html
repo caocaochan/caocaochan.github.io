@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yedu 夜读 — Read Chinese &amp; Korean books</title>
-  <meta name="description" content="Find Chinese and Korean books that match your vocabulary. Read EPUB and TXT files with instant word lookups, audio and Anki in Yedu, a free, open-source reader.">
+  <title>Yedu 夜读 — Read books in seven languages</title>
+  <meta name="description" content="Read Chinese, Japanese, Korean, English, German, French, and Spanish books with Yedu. Check vocabulary coverage, look up words, make Anki cards, and sync across devices.">
   <meta name="theme-color" content="#cba6f7">
   <link rel="canonical" href="https://caocaochan.github.io/yedu/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://caocaochan.github.io/yedu/">
-  <meta property="og:title" content="Yedu 夜读 — Read Chinese &amp; Korean books">
-  <meta property="og:description" content="Find books at your level, look up words as you read, and turn them into Anki cards. Free and open source.">
+  <meta property="og:title" content="Yedu 夜读 — Read books in seven languages">
+  <meta property="og:description" content="Find books at your level, listen along, and save new words to Anki. A free, open-source reader for desktop, Android, and Android E-Ink devices.">
   <meta property="og:image" content="https://caocaochan.github.io/yedu/yedu-night.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -38,6 +38,7 @@
       <nav id="links" aria-label="Main">
         <a href="#features">Features</a>
         <a href="#reader">Reader demo</a>
+        <a href="#library">Library</a>
         <a href="#download">Download</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -53,8 +54,8 @@
       <img class="scene" src="night.webp" fetchpriority="high" width="1881" height="836" alt="">
       <div class="wrap">
         <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#stars"/></svg>Free &amp; open source</p>
-        <h1 id="headline">Read <span>Chinese</span><br>&amp; <span>Korean</span> books.</h1>
-        <p class="intro">Yedu matches books to your vocabulary. Look up words, listen along, and build Anki cards as you read.</p>
+        <h1 id="headline">Read books in<br><span>seven</span> <span>languages.</span></h1>
+        <p class="intro">Find books that fit your vocabulary in Chinese, Japanese, Korean, English, German, French, and Spanish.</p>
         <div class="actions">
           <a class="button primary" href="#download"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Yedu</a>
           <a class="button" href="#reader"><svg class="icon" aria-hidden="true"><use href="#book-icon"/></svg>Try the reader</a>
@@ -67,22 +68,22 @@
         <article>
           <img src="book.svg" width="56" height="56" alt="">
           <h2>Book analysis</h2>
-          <p>See how much of each EPUB or TXT you already know, down to the last word.</p>
+          <p>Compare EPUB and TXT books by vocabulary coverage, readability, and estimated reading time.</p>
         </article>
         <article>
           <img src="lookup.svg" width="56" height="56" alt="">
           <h2>Instant lookups</h2>
-          <p>Check meanings and pronunciation in your Yomitan dictionaries without leaving the page.</p>
+          <p>Look up words in the text or inside a definition. Use starter dictionaries or import your own from Yomitan.</p>
         </article>
         <article>
           <img src="audio.svg" width="56" height="56" alt="">
           <h2>Read aloud</h2>
-          <p>Follow the highlighted sentence as you listen. Slow down or replay a tricky line.</p>
+          <p>Follow along sentence by sentence or export chapters as an MP3 or Opus audiobook with optional subtitles.</p>
         </article>
         <article>
           <img src="cards.svg" width="56" height="56" alt="">
           <h2>Anki integration</h2>
-          <p>Use your decks to find familiar words and turn new ones into cards with context.</p>
+          <p>Use your decks to tell Yedu which words you know. Turn a new word and its sentence into a card with one click.</p>
         </article>
       </div>
     </section>
@@ -90,19 +91,24 @@
     <section class="wrap block" id="reader" aria-labelledby="try">
       <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#stars"/></svg>Reader demo</p>
       <h2 id="try">A night on the rooftops</h2>
-      <p class="subtitle">Choose a language, then select any word in this short story to look it up.</p>
+      <p class="subtitle">Try the same story in seven languages. Select a word to look it up or save it to a vocabulary list.</p>
       <div class="sample" hidden>
         <div class="toolbar">
           <div class="languages" role="group" aria-label="Story language">
             <button type="button" aria-pressed="true" data-lang="zh-Hans">Chinese</button>
+            <button type="button" aria-pressed="false" data-lang="ja">Japanese</button>
             <button type="button" aria-pressed="false" data-lang="ko">Korean</button>
+            <button type="button" aria-pressed="false" data-lang="en">English</button>
+            <button type="button" aria-pressed="false" data-lang="de">German</button>
+            <button type="button" aria-pressed="false" data-lang="fr">French</button>
+            <button type="button" aria-pressed="false" data-lang="es">Spanish</button>
           </div>
           <button type="button" id="translate" aria-pressed="false" aria-controls="translation">Show English</button>
         </div>
         <div class="paper">
           <div>
             <p id="story" lang="zh-Hans">夜深了，小猫跳上屋顶。月光洒在湖面上，像一条银色的路。远处的灯一盏一盏地熄灭了。</p>
-            <p id="translation" hidden>Late at night, a little cat jumped onto the roof. Moonlight spread across the lake like a silver road. In the distance, the lights went out one by one.</p>
+            <p id="translation" hidden></p>
           </div>
           <div class="definition">
             <div aria-live="polite" aria-atomic="true">
@@ -112,12 +118,29 @@
             <button id="save" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg><span>Save word</span></button>
           </div>
         </div>
+        <p class="tip"><strong>In Yedu</strong> <span id="language-tip"></span></p>
         <div class="collection" hidden>
           <span id="saved" role="status"></span>
           <button id="export"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Export CSV</button>
         </div>
       </div>
       <noscript>Enable JavaScript for the interactive sample.</noscript>
+    </section>
+
+    <section class="wrap block library" id="library" aria-labelledby="progress">
+      <div>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#stars"/></svg>Your library</p>
+        <h2 id="progress">Pick up where you left off</h2>
+        <h3>Plan your next book</h3>
+        <p>Reading Path orders books from easiest to hardest, keeps series together, and accounts for words you’ll learn along the way.</p>
+        <h3>See how your pace changes</h3>
+        <p>Set a daily goal and track your streak. Revisit past sessions for each book, compare your pace with your 30-day average, and see how much reading time remains.</p>
+        <h3>Switch devices mid-chapter</h3>
+        <p>Sync books, reading position, sessions, and saved words over your local network or Dropbox. Keep separate layouts for your computer, phone, and E-Ink reader.</p>
+      </div>
+      <a href="home.png" aria-label="View the full-size Yedu desktop home screen">
+        <img src="home.png" width="1024" height="558" loading="lazy" alt="Yedu’s home screen with the current book, daily goal, recent reads, activity calendar, and lifetime totals.">
+      </a>
     </section>
 
     <section class="downloads" id="download" aria-labelledby="get">
@@ -137,7 +160,7 @@
           <article>
             <div><h3>macOS</h3><span>Apple Silicon · macOS 11+</span></div>
             <a class="button" href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-aarch64-apple-darwin.zip" aria-label="Download macOS ZIP"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>ZIP</a>
-            <p>Move <code>hanstat.app</code> to Applications after extracting it. The app is unnotarized. See the <a href="https://github.com/caocaochan/hanstat#install">first launch instructions</a>.</p>
+            <p>Move <code>hanstat.app</code> to Applications after extracting it. The app is unnotarized. See the <a href="https://github.com/caocaochan/hanstat#download">first launch instructions</a>.</p>
           </article>
           <article>
             <div><h3>Linux</h3><span>x86-64</span></div>
@@ -162,23 +185,26 @@
       <div>
         <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#stars"/></svg>FAQ</p>
         <h2 id="questions">Common questions</h2>
-        <a class="more" href="https://github.com/caocaochan/hanstat#use">Read the guide <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="more" href="https://github.com/caocaochan/hanstat#what-it-does">Feature overview on GitHub <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div>
         <details><summary>How does Yedu know my level?</summary>
-          <p>Choose HSK or TOCFL levels for Chinese, or NIKL levels for Korean. You can also import word lists or connect Anki. Yedu compares those words with each book and shows the percentage of words you know, counting repeated words each time they appear.</p>
+          <p>Start with HSK or TOCFL for Chinese, JLPT for Japanese, NIKL for Korean, or CEFR for English, German, French, and Spanish. You can also import word lists or connect Anki. Coverage is the percentage of words you know in a book, counting repeated words each time they appear.</p>
         </details>
         <details><summary>Which books can I bring?</summary>
-          <p>Open EPUB and TXT files in Simplified Chinese, Traditional Chinese or Korean. You can also browse graded texts from DuChinese and 두루책방. Some DuChinese stories require a subscription.</p>
+          <p>Open EPUB and TXT files in any of the seven languages. Yedu also reads Japanese Aozora Bunko text files with ruby annotations. For Chinese and Korean, browse the built-in catalogs from DuChinese, Slow Chinese, JJWXC, and 두루책방 (Duru). Some DuChinese stories require a subscription.</p>
         </details>
-        <details><summary>What should I read next?</summary>
-          <p>Open Reading path in your library. Yedu puts easier books first, keeps series in order and accounts for words you’ll pick up along the way. If you like to study ahead, it can also make a vocabulary list for each book.</p>
+        <details><summary>Can I change how the reader looks?</summary>
+          <p>Choose horizontal or vertical text, or try Visual Novel mode to reveal the story a line at a time. Desktop Focus mode hides the toolbar while you read. Download fonts, create a custom theme, or choose Yedu Day, Yedu Night, or any of the four Catppuccin palettes.</p>
         </details>
         <details><summary>Do I need Anki?</summary>
-          <p>No. On desktop, you can save a word with its first sentence and source book, then export your list as a CSV. To create cards directly, connect AnkiConnect and map the fields for each language.</p>
+          <p>No. Save words from the dictionary and export them as a CSV on desktop or Android. You can also bookmark pages and save passages. If you use Anki, choose a deck and map card fields separately for each language.</p>
+        </details>
+        <details><summary>Can I share my reading stats?</summary>
+          <p>On desktop, export a report for one book or a PNG summary of your whole library. For day-to-day progress, the home screen shows your reading calendar and totals for each language. You can also choose a reading companion to cheer you on as you reach your goal.</p>
         </details>
         <details><summary>Can I use Yedu offline?</summary>
-          <p>Yes. On desktop, download the Chinese language tools at first launch (about 80 MB) and the Korean model on first use (about 126 MB). Local translation and read-aloud voices have separate downloads. Online catalogs and Azure voices need a connection.</p>
+          <p>Yes. You can read and analyze local books in all seven languages without downloading models. During setup, you can add more precise Chinese, Japanese, and Korean word segmentation, starter dictionaries, and fonts. Download local translation models and voices before going offline. Online catalogs, Azure voices, and Dropbox need an internet connection.</p>
         </details>
       </div>
     </section>

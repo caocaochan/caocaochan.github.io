@@ -123,7 +123,7 @@ nav a { padding-block: .75rem }
 .eyebrow svg { width: 1.5rem; height: 1.3rem; color: var(--gold) }
 h1, h2, h3 { color: var(--white); line-height: 1.12; font-weight: 620; letter-spacing: -.022em }
 h1 {
-  font-size: clamp(3.55rem, 5.38vw, 5.125rem);
+  font-size: clamp(3.35rem, 4.95vw, 4.875rem);
   line-height: 1.065;
   font-weight: 660;
   letter-spacing: -.03em;
@@ -189,28 +189,52 @@ h1 span:last-of-type { color: var(--pink) }
   background: #31324466;
 }
 .toolbar { border-bottom: 1px solid var(--surface) }
-.languages { gap: .25rem; padding: .25rem; background: var(--crust); border-radius: .75rem }
-.languages button { padding: .4rem 1rem; border-radius: .55rem; font-weight: 500 }
+.languages { flex-wrap: wrap; gap: .25rem; padding: .25rem; background: var(--crust); border-radius: .75rem }
+.languages button { flex: 1; padding: .45rem clamp(.55rem, 1.15vw, 1rem); border-radius: .55rem; font-weight: 500 }
 .languages button[aria-pressed=true] { background: var(--lavender); color: var(--crust) }
 #translate, #export, #save { color: var(--lavender); font-weight: 500; gap: .5rem; padding-block: .5rem }
 #translate:hover, #export:hover, #save:hover, .more:hover { color: var(--pink) }
 .paper { display: grid; grid-template-columns: 2fr 1fr; gap: 4%; padding: clamp(1.5rem, 3.2vw, 3rem) }
 #story {
-  font: 400 clamp(1.4rem, 2.08vw, 2rem)/2 "Noto Serif SC", SimSun, serif;
+  font: 400 clamp(1.3rem, 1.85vw, 1.8rem)/1.8 Georgia, serif;
   color: var(--white);
 }
+#story:lang(zh), #story:lang(ja), #story:lang(ko) { font-size: clamp(1.4rem, 2.08vw, 2rem); line-height: 2 }
+#story:lang(zh) { font-family: "Noto Serif SC", SimSun, serif }
+#story:lang(ja) { font-family: "Noto Serif JP", "Yu Mincho", serif }
 #story:lang(ko) { font-family: "Noto Serif KR", "Malgun Gothic", serif; word-break: keep-all }
 #story button { border-radius: .22em; padding-inline: .04em; line-height: 1.58 }
 #story button:hover { background: var(--surface) }
 #story button[aria-pressed=true] { background: var(--mauve); color: var(--crust) }
 #story .saved { text-decoration: underline var(--teal); text-underline-offset: .22em }
 #translation { border-top: 1px solid var(--surface); padding-top: 1.125rem; margin-top: 1.25rem; color: var(--subtle) }
-.definition { align-self: start; padding: 1.5rem; border-radius: 1rem; background: var(--surface) }
+.definition { align-self: start; padding: 1.5rem; border-radius: 1rem; background: var(--surface); overflow-wrap: anywhere }
 #entry { font-size: 1.7rem; margin-right: .4rem; color: var(--white) }
 #pronunciation { font-size: 1.13rem; color: var(--pink) }
 #meaning { margin: .35rem 0 .7rem; font-size: 1.12rem }
 #save[aria-pressed=true] { color: var(--teal) }
 #save[aria-pressed=true] svg { fill: currentColor }
+.tip { padding: 1.1rem clamp(1.1rem, 3.2vw, 3rem); color: var(--subtle); border-top: 1px solid var(--surface) }
+.tip strong { color: var(--teal); margin-right: .55rem; font-weight: 550 }
+.library {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 6%;
+  border-top: 1px solid var(--surface);
+}
+.library h3 { margin: 1.55rem 0 .45rem; font-size: 1.25rem }
+.library h3 + p { color: var(--subtle); text-wrap: pretty }
+.library a { cursor: zoom-in }
+.library img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .8rem;
+  border: 1px solid var(--line);
+  box-shadow: 0 1rem 3rem #11111b66;
+}
+.library a:hover img { border-color: var(--lavender) }
 
 .split { display: grid; grid-template-columns: 38% 1fr; gap: 8% }
 .more { color: var(--mauve); margin-top: 1.5rem; gap: .35rem; width: fit-content }
@@ -286,14 +310,15 @@ footer .logo { font-size: 1.4rem; margin-right: auto }
   .bar:has(#menu[aria-expanded=false]:not([hidden])) nav { display: none }
   nav a { padding: 1rem 0 }
   .hero { min-height: 31rem }
-  h1 { font-size: 6.4vw }
+  h1 { font-size: 5.95vw }
   .hero .wrap { padding-block: 3rem }
   .scene { object-position: 56% center }
   .intro { max-width: 48vw }
   .benefits { grid-template-columns: repeat(2, 1fr); gap: 2.25rem 6% }
   .benefits article { padding: 0; border: none }
   .benefits p { max-width: 36ch }
-  .split { grid-template-columns: 1fr; gap: 2.5rem }
+  .split, .library { grid-template-columns: 1fr; gap: 2.5rem }
+  .languages { width: 100% }
   .paper { grid-template-columns: 1fr; gap: 1.5rem }
   .definition { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap }
   #meaning { margin-bottom: 0 }
@@ -311,7 +336,7 @@ footer .logo { font-size: 1.4rem; margin-right: auto }
   .scene { height: 76vw; bottom: 0; object-position: 96% center; mask-image: linear-gradient(transparent, black 19%) }
   .hero::before { display: none }
   .eyebrow { font-size: .71rem }
-  h1 { font-size: min(11.45vw, 4.2rem); margin-block: 1rem }
+  h1 { font-size: min(10.65vw, 4.2rem); margin-block: 1rem }
   .intro { max-width: 29rem; font-size: 1.06rem }
   .actions { margin-top: 1.6rem; gap: .6rem }
   .actions .button { padding-inline: .9rem; font-size: .95rem; min-height: 3rem; gap: .5rem }
@@ -321,7 +346,8 @@ footer .logo { font-size: 1.4rem; margin-right: auto }
   .benefits p, .toolbar, .collection { font-size: .93rem }
   .subtitle { font-size: 1.05rem }
   .toolbar, .collection { gap: .5rem; padding: .8rem }
-  .languages button { padding-inline: .65rem }
+  .languages button { flex-basis: 21%; padding-inline: .25rem }
+  .tip { font-size: .95rem }
   .paper, .definition { padding: 1.1rem }
   .sample { margin-top: 1.7rem }
   .systems .button { min-width: 6.5rem }
@@ -336,7 +362,12 @@ footer .logo { font-size: 1.4rem; margin-right: auto }
   .benefits article { display: grid; column-gap: 1rem; grid-template-columns: auto 1fr }
   .benefits img { grid-row: span 2 }
   .benefits h2 { margin-top: 0 }
-  .languages button { padding-inline: .45rem }
+  .languages button { flex-basis: 28% }
+  .actions .button { flex: 1 0 auto }
+}
+@media (max-width: 26rem) {
+  nav { flex-wrap: wrap; justify-content: center; gap: 0 }
+  nav a { flex-basis: 33.333%; text-align: center; padding-block: .65rem }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
