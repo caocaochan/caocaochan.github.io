@@ -22,3 +22,11 @@ document.querySelectorAll("[data-pick]").forEach(e => {
   if (fig) set(d0); else press(bar, d0);
 });
 if (!bar && document.querySelector("figure[data-device]")) delete root.dataset.device; // the pictures decide for themselves now
+// The pictures behind the other buttons load quietly once you scroll near them, so a switch shows them at once.
+// With the browser's data saver on, they wait until you reach for the switch.
+const fetchAll = e => e.querySelectorAll("img[loading=lazy]").forEach(i => { if (!i.offsetParent) i.fetchPriority = "low"; i.decoding = "sync"; i.loading = "eager" });
+const near = new IntersectionObserver(s => s.forEach(x => { if (x.isIntersecting) { near.unobserve(x.target); fetchAll(x.target) } }), { rootMargin: "600px 0px" });
+document.querySelectorAll(".shots,.cmp").forEach(e => {
+  if (navigator.connection?.saveData) for (const t of ["pointerover", "focusin"]) e.addEventListener(t, () => fetchAll(e), { once: true });
+  else near.observe(e);
+});
