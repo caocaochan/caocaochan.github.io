@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-device="d"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up a voice · 夜读 Yedu</title>
+<meta name="description" content="Free with your system, or a more natural one.">
+<link rel="canonical" href="https://caocaochan.github.io/yedu/guides/voice.html">
+<meta property="og:title" content="Set up a voice · 夜读 Yedu"><meta property="og:description" content="Free with your system, or a more natural one.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="夜读 Yedu"><meta property="og:url" content="https://caocaochan.github.io/yedu/guides/voice.html">
+<meta property="og:image" content="https://caocaochan.github.io/yedu/img/card.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="夜读: read real novels in eight languages. A street of flats at dusk with lit windows.">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1a2150">
+<link rel="icon" href="../moonbook.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/bright.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../guide.css">
+<script>{let d;try{d=localStorage.getItem("yedu-device")}catch{}document.documentElement.dataset.device=/^[dpe]$/.test(d)?d:/Android/.test(navigator.userAgent)?"p":"d"}</script></head><body>
+<nav><a class="name" href="../index.html" lang="zh" aria-label="Yedu, front page">夜⁠读</a><a href="../features.html">Features</a><a href="../guides/index.html" aria-current=page>Guides</a><a href="#get">Download</a><a class="gh" href="https://github.com/caocaochan/hanstat">GitHub</a></nav>
+<header class="gh1"><h1>Set up a voice</h1><div><p>Your device already has a voice, and it works offline. If you listen a lot, a better one is worth the effort.</p></div></header>
+<div class="bar"><span>I’m using</span><div data-pick="dpe"></div></div>
+<main class="steps">
+<section class="part"><ol>
+<li><h2>Choose where the voice comes from</h2><p data-on="d">Go to <b>Settings</b>, then <b>Read aloud</b>, and pick the language of your books. Then choose a source:</p><p data-on="d"><b>System TTS</b> uses the voices installed on your computer.</p><p data-on="d"><b>Azure Neural</b> sounds the most natural. It needs a connection and your own key from Microsoft, who may charge for it.</p><p data-on="d"><b>Local Qwen3-TTS</b> runs on your graphics card once you’ve downloaded a model, and sends nothing anywhere.</p><p data-on="p e">Go to <b>Settings</b>, then <b>Read-aloud voices</b>. <b>Device TTS</b> uses the voices installed on your device. <b>Azure Speech</b> sounds more natural, but needs a connection and your own key from Microsoft, who may charge for it.</p></li>
+<li><h2>For Azure: add your key</h2><p>In the Azure portal, create a <b>Speech</b> resource. Copy its key and its region into the fields on this page. The key is stored encrypted on your device.</p></li></ol>
+<figure class="shots ">
+<div class="set" data-on="d"><a class="f-d" href="../img/d/s-aloud.webp"><img src="../img/d/s-aloud.webp" width="1500" height="758" loading="lazy" decoding="async" alt="Settings for reading aloud"></a></div>
+<div class="set" data-on="p"><a class="f-p" href="../img/p/s-voices.webp"><img src="../img/p/s-voices.webp" width="720" height="1558" loading="lazy" decoding="async" alt="Settings for reading aloud"></a></div>
+<div class="set" data-on="e"><a class="f-e" href="../img/e/s-voices.webp"><img src="../img/e/s-voices.webp" width="860" height="1143" loading="lazy" decoding="async" alt="Settings for reading aloud"></a></div>
+</figure></section>
+<section class="part"><ol>
+<li><h2>Listen</h2><p>Open a book and press <b>Read aloud</b>. The sentence being read is marked.</p><p data-on="p e">Tap the name of the voice at the bottom to open the panel.</p></li>
+<li><h2>Make it yours</h2><p data-on="d">Slow it down, step from sentence to sentence, or set a sleep timer: some minutes, or until the chapter ends.</p><p data-on="p e">Slow it down, repeat a sentence, or set a sleep timer: some minutes, or until the chapter ends. With <b>Tap text to jump</b> on, the voice continues where you tap.</p><p>It can also wait while you look up a word.</p></li></ol>
+<figure class="shots ">
+<div class="set" data-on="d"><a class="f-d" href="../img/d/aloud.webp"><img src="../img/d/aloud.webp" width="1494" height="1000" loading="lazy" decoding="async" alt="The Read aloud panel in the reader"></a></div>
+<div class="set" data-on="p"><a class="f-p" href="../img/p/voice.webp"><img src="../img/p/voice.webp" width="720" height="1558" loading="lazy" decoding="async" alt="The Read aloud panel in the reader"></a><a class="f-p" href="../img/p/aloud.webp"><img src="../img/p/aloud.webp" width="720" height="1558" loading="lazy" decoding="async" alt=""></a></div>
+<div class="set" data-on="e"><a class="f-e" href="../img/e/voice.webp"><img src="../img/e/voice.webp" width="860" height="1143" loading="lazy" decoding="async" alt="The Read aloud panel in the reader"></a><a class="f-e" href="../img/e/aloud.webp"><img src="../img/e/aloud.webp" width="860" height="1143" loading="lazy" decoding="async" alt=""></a></div>
+</figure></section></main>
+<section class="more"><h2>If something’s different</h2><div>
+<div><h3>There’s no voice for my language</h3><p><span data-on="d">On Windows, add one in the system settings under Time &amp; language, Speech.</span><span data-on="p e">Add one in Android’s own text-to-speech settings.</span></p></div>
+<div><h3>Two books, two languages</h3><p>Each language keeps its own voice and speed.</p></div>
+<div><h3>Take it with you</h3><p>See how to <a href="audiobook.html">turn a book into an audiobook</a>.</p></div></div></section>
+<section class="next"><h2>Read next</h2><ul><li><a href="audiobook.html">Turn a book into an audiobook</a></li><li><a href="setup.html">Set up <span lang="zh">夜⁠读</span></a></li><li><a href="comics.html">Read manga and manhua</a></li><li><a href="index.html">All guides</a></li></ul></section>
+<footer id="get" data-sky="#d5e8f1,#f8ead9"><h2>Tonight, then?</h2><div class="get"><a href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-x86_64-pc-windows-msvc.zip">Windows</a><a href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-aarch64-apple-darwin.zip">macOS</a><a href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat.flatpakref">Linux</a><a href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-android.apk">Android</a><a href="https://github.com/caocaochan/hanstat/releases/latest/download/yedu-ereader.apk">Android e-reader</a></div>
+<div class="fine"><a href="../guides/setup.html">How to install it</a><span>Macs need Apple silicon</span><span>Free and open source</span><a href="https://github.com/caocaochan/hanstat/releases">What’s new</a><span>Files are still named hanstat, its old name</span></div><div id="city2"></div></footer>
+<script src="../device.js"></script><script src="../city.js"></script><script>document.querySelector("#city2").innerHTML=city(true)</script></body></html>

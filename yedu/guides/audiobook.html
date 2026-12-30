@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-device="d"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn a book into an audiobook · 夜读 Yedu</title>
+<meta name="description" content="Pick a voice, generate the chapters, put them on your phone.">
+<link rel="canonical" href="https://caocaochan.github.io/yedu/guides/audiobook.html">
+<meta property="og:title" content="Turn a book into an audiobook · 夜读 Yedu"><meta property="og:description" content="Pick a voice, generate the chapters, put them on your phone.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="夜读 Yedu"><meta property="og:url" content="https://caocaochan.github.io/yedu/guides/audiobook.html">
+<meta property="og:image" content="https://caocaochan.github.io/yedu/img/card.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="夜读: read real novels in eight languages. A street of flats at dusk with lit windows.">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1a2150">
+<link rel="icon" href="../moonbook.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/bright.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../guide.css">
+<script>{let d;try{d=localStorage.getItem("yedu-device")}catch{}document.documentElement.dataset.device=/^[dpe]$/.test(d)?d:/Android/.test(navigator.userAgent)?"p":"d"}</script></head><body>
+<nav><a class="name" href="../index.html" lang="zh" aria-label="Yedu, front page">夜⁠读</a><a href="../features.html">Features</a><a href="../guides/index.html" aria-current=page>Guides</a><a href="#get">Download</a><a class="gh" href="https://github.com/caocaochan/hanstat">GitHub</a></nav>
+<header class="gh1"><h1>Turn a book into an audiobook</h1><div><p>You’ll get an ordinary audio file with chapters and a cover, plus subtitles if you like. For this you need an Azure voice, or Qwen3 on a computer; the voice built into your system can read to you, but can’t be saved.</p></div></header>
+<div class="bar"><span>I’m using</span><div data-pick="dpe"></div></div>
+<main class="steps">
+<section class="part"><ol>
+<li><h2>Pick a voice that can be saved</h2><p data-on="d">In <b>Settings</b>, <b>Read aloud</b>, choose <b>Azure Neural</b> or <b>Local Qwen3-TTS</b>. Azure needs your own key and may cost money. Qwen3 is free and needs a good graphics card.</p><p data-on="p e">In <b>Settings</b>, <b>Read-aloud voices</b>, choose <b>Azure Speech</b> and enter your key. For a free voice, make the audiobook on a computer with Qwen3.</p><p>The <a href="voice.html">voice guide</a> explains both.</p></li></ol>
+<figure class="shots ">
+<div class="set" data-on="d"><a class="f-d" href="../img/d/s-aloud.webp"><img src="../img/d/s-aloud.webp" width="1500" height="758" loading="lazy" decoding="async" alt="Settings for reading aloud"></a></div>
+<div class="set" data-on="p"><a class="f-p" href="../img/p/s-voices.webp"><img src="../img/p/s-voices.webp" width="720" height="1558" loading="lazy" decoding="async" alt="Settings for reading aloud"></a></div>
+<div class="set" data-on="e"><a class="f-e" href="../img/e/s-voices.webp"><img src="../img/e/s-voices.webp" width="860" height="1143" loading="lazy" decoding="async" alt="Settings for reading aloud"></a></div>
+</figure></section>
+<section class="part"><ol>
+<li><h2>Generate the chapters</h2><p data-on="d">Open the book, press <b>Read aloud</b>, then <b>Select chapters…</b> Tick what you want and press <b>Generate selected</b>. It carries on in the background while you read.</p><p data-on="p e">On the book’s page, open <b>Book analysis</b>, then <b>Export…</b>, then <b>Audio package (.hbook) &amp; Audiobook</b>. Check that the right book is chosen and generate the whole book, or only some chapters.</p></li></ol>
+<figure class="shots ">
+<div class="set" data-on="d"><a class="f-d" href="../img/d/gen.webp"><img src="../img/d/gen.webp" width="1494" height="1000" loading="lazy" decoding="async" alt="Choosing the chapters to generate"></a></div>
+<div class="set" data-on="p"><a class="f-p" href="../img/p/book.webp"><img src="../img/p/book.webp" width="720" height="1558" loading="lazy" decoding="async" alt="Choosing the chapters to generate"></a></div>
+<div class="set" data-on="e"><a class="f-e" href="../img/e/book.webp"><img src="../img/e/book.webp" width="860" height="1143" loading="lazy" decoding="async" alt="Choosing the chapters to generate"></a></div>
+</figure></section>
+<section class="part"><ol>
+<li><h2>Save the audiobook</h2><p data-on="d">On the book’s page, open <b>Export</b> and choose <b>Audiobook (.mp3 / .opus + .srt/.vtt)…</b> Tick the chapters, decide about subtitles and press <b>Export Audiobook…</b></p><p data-on="p e">Further down on the same page, choose <b>MP3</b> or <b>Opus</b>. Then tap <b>Export .mp3</b>, or <b>Export audio + subtitles (.zip)</b> for both.</p></li>
+<li><h2>Take it along</h2><p data-on="d">Copy the file to your phone or <span class="nb">e-reader</span>. Any audiobook app will play it, chapters included.</p><p data-on="p e">Any audiobook app will play the file, chapters included.</p></li></ol>
+<figure class="shots ">
+<div class="set" data-on="d"><a class="f-d" href="../img/d/export.webp"><img src="../img/d/export.webp" width="1434" height="1100" loading="lazy" decoding="async" alt="Exporting an audiobook"></a><a class="f-d" href="../img/d/audio.webp"><img src="../img/d/audio.webp" width="1242" height="1202" loading="lazy" decoding="async" alt=""></a></div>
+<div class="set" data-on="p"><a class="f-p" href="../img/p/book.webp"><img src="../img/p/book.webp" width="720" height="1558" loading="lazy" decoding="async" alt="Exporting an audiobook"></a></div>
+<div class="set" data-on="e"><a class="f-e" href="../img/e/book.webp"><img src="../img/e/book.webp" width="860" height="1143" loading="lazy" decoding="async" alt="Exporting an audiobook"></a></div>
+</figure></section>
+<section class="part"><ol>
+<li><h2>Or listen and read along</h2><p data-on="d">Would you rather follow the text? Export an <b>Audio Package (.hbook)…</b> instead, and copy that to your phone. It holds the book and its voice together.</p><p data-on="p e">If someone sends you an <b>.hbook</b> file, or you make one on the computer, tap the button for adding a book and choose <b>Import audio package (.hbook)</b>. The text lights up as it’s read.</p><p>From then on it needs no connection.</p></li></ol>
+<figure class="shots ">
+<div class="set" data-on="d"><a class="f-d" href="../img/d/export.webp"><img src="../img/d/export.webp" width="1434" height="1100" loading="lazy" decoding="async" alt="The .hbook package"></a></div>
+<div class="set" data-on="p"><a class="f-p" href="../img/p/add.webp"><img src="../img/p/add.webp" width="720" height="1558" loading="lazy" decoding="async" alt="The .hbook package"></a></div>
+<div class="set" data-on="e"><a class="f-e" href="../img/e/add.webp"><img src="../img/e/add.webp" width="860" height="1143" loading="lazy" decoding="async" alt="The .hbook package"></a></div>
+</figure></section></main>
+<section class="more"><h2>If something’s different</h2><div>
+<div><h3>MP3 or Opus?</h3><p>MP3 plays on everything. Opus files are smaller.</p></div>
+<div><h3>Some chapters say “No audio”</h3><p>They haven’t been generated yet, so the export leaves them out.</p></div>
+<div><h3>Books with a recording of their own</h3><p>Stories from Slow Chinese or DuChinese can be exported with the original voice. Nothing to generate.</p></div></div></section>
+<section class="next"><h2>Read next</h2><ul><li><a href="voice.html">Set up a voice</a></li><li><a href="sync.html">Sync computer, phone and <span class="nb">e-reader</span></a></li><li><a href="jjwxc.html">Read a JJWXC novel on your <span class="nb">e-reader</span></a></li><li><a href="index.html">All guides</a></li></ul></section>
+<footer id="get" data-sky="#d5e8f1,#f8ead9"><h2>Tonight, then?</h2><div class="get"><a href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-x86_64-pc-windows-msvc.zip">Windows</a><a href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-aarch64-apple-darwin.zip">macOS</a><a href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat.flatpakref">Linux</a><a href="https://github.com/caocaochan/hanstat/releases/latest/download/hanstat-android.apk">Android</a><a href="https://github.com/caocaochan/hanstat/releases/latest/download/yedu-ereader.apk">Android e-reader</a></div>
+<div class="fine"><a href="../guides/setup.html">How to install it</a><span>Macs need Apple silicon</span><span>Free and open source</span><a href="https://github.com/caocaochan/hanstat/releases">What’s new</a><span>Files are still named hanstat, its old name</span></div><div id="city2"></div></footer>
+<script src="../device.js"></script><script src="../city.js"></script><script>document.querySelector("#city2").innerHTML=city(true)</script></body></html>
