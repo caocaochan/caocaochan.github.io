@@ -1,4 +1,4 @@
-const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];$("#city2").innerHTML=city(true);
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const en=$$(".en"),ra=$$(".rail a:not(.edition)"),ink=$(".rail .edition"),q=$("#q"),r=$("#r"),all=r.textContent,plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u2060]/g,"").replace(/[’']/g,"");
 // which word is on screen
 function now(){let k=en.findIndex(e=>!e.hidden);en.forEach((e,i)=>{if(!e.hidden&&e.getBoundingClientRect().top<innerHeight*.45)k=i});if($("#ereader").offsetHeight&&$("#ereader").getBoundingClientRect().top<innerHeight*.45)k=en.length;[...ra,ink].forEach((a,i)=>{a.classList.toggle("on",i==k);i==k?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")})}

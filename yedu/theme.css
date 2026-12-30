@@ -1,0 +1,13 @@
+/* Day and night for the features and guide pages: <html data-theme="light|dark">, set in each page's head and by theme.js */
+:root{color-scheme:light;--bg:#edf3f6;--card:#fff;--ac:#a4480d;--ac2:#8a5a2e;--quiet:#7b88a3;--hint:#9aa8bd;--line:#b9c3d3}
+[data-theme=dark]{color-scheme:dark;--bg:#10142a;--card:#1c2243;--ac:#ffc777;--ac2:#e6b98f;--quiet:#8d93bd;--hint:#767da8;--line:#3b4272;--day:#f3f1fb;--daym:#b9bbdc}
+html,body{background:var(--bg)}
+.mode{border:0;background:none;padding:0;width:36px;height:36px;margin:-6px -7px -6px -8px;border-radius:50%;display:grid;place-items:center;cursor:pointer}.mode:hover{color:var(--ac)}.mode svg{width:23px;height:23px}
+.mode .sun,[data-theme=dark] .mode .moon{display:none}[data-theme=dark] .mode .sun{display:block}
+[data-theme=dark] :is(.get a,.pick [aria-pressed=true]){background:var(--warm);color:#2a1a05}[data-theme=dark] .get a:hover{background:#ffd798}
+/* pictures: an edge where a dark screen meets the dark page, and paper that doesn't glare */
+[data-theme=dark] .set .f-p{border-color:#343b69}[data-theme=dark] .set .f-e{border-color:#8f939f;background:#8f939f}[data-theme=dark] :is(.set .f-d img,.plain img){box-shadow:0 0 0 1px #343b69}
+[data-theme=dark] :is(.f-e img,.eink img[src*="img/e/"]){filter:brightness(.86)}
+/* the e-reader edition keeps to two colours, the other way round */
+[data-theme=dark] .eink{background:#000;color:#fff;border-color:#fff}[data-theme=dark] :is(.eink .tabs button,.eink .facts li,.eink .go a,.eink img){border-color:#fff}[data-theme=dark] .eink .tabs button{background:#000}
+[data-theme=dark] :is(.eink .tabs [aria-selected=true],.eink .go a:first-child,.eink .go a:hover,.rail .edition.on){background:#fff;color:#000}
