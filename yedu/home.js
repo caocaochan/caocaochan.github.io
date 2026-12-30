@@ -23,10 +23,15 @@ B.forEach((b,i)=>{const e=document.createElement("button");e.className="sp";e.st
 // lamp
 const P=[["渡口","dùkǒu","ferry landing"],["的","de","’s"],["船","chuán","boat"],["早就","zǎojiù","long ago"],["不","bù","not"],["开","kāi","run"],["了","le","any more"],["，"],["木板","mùbǎn","planks"],["上","shàng","on"],["长满","zhǎngmǎn","overgrown"],["了","le","now"],["青苔","qīngtái","moss"],["。"],["只有","zhǐyǒu","only"],["一只","yì zhī","one"],["猫","māo","cat"],["还","hái","still"],["守","shǒu","keeps watch"],["在","zài","at"],["那里","nàlǐ","there"],["，"],["好像","hǎoxiàng","as if"],["在","zài","is"],["等","děng","waiting for"],["什么人","shénme rén","someone"],["。"]];
 P.forEach(w=>{const s=document.createElement("span");s.innerHTML=`<small>${w[1]||"&nbsp;"}</small>${w[0]}<small lang="en">${w[2]||"&nbsp;"}</small>`;if(w[1]||!$("#page").lastChild){const d=document.createElement("i");d.append(s);$("#page").append(d)}else $("#page").lastChild.append(s)});
-const pg=$$("#page span"),st=$("#lamp"),gl=$("#glow");let hand=0,mouse=false,px=0,py=0,gx=0,gy=0,tx=0,ty=0;
-st.addEventListener("pointermove",e=>{hand=performance.now();mouse=e.pointerType=="mouse";px=e.clientX;py=e.clientY});st.addEventListener("pointerleave",()=>{hand=0});
-function lamp(t){const r=st.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const b=$("#page").getBoundingClientRect();if(hand&&(mouse||t-hand<5000)){tx=px-r.left;ty=py-r.top}else{const u=calm?1.2:t/2600;tx=b.left-r.left+b.width*(.5+.38*Math.sin(u));ty=b.top-r.top+b.height*(.5+.3*Math.sin(u*.63))}
-gx+=(tx-gx)*.14;gy+=(ty-gy)*.14;gl.style.transform=`translate(${gx}px,${gy}px)`;const R=Math.max(150,Math.min(330,innerWidth*.2));pg.map(s=>s.getBoundingClientRect()).forEach((q,i)=>{const s=pg[i],d=Math.hypot(q.left+q.width/2-r.left-gx,(q.top+q.height/2-r.top-gy)*1.25);s.style.setProperty("--n",cl(1.45-d/R*1.2).toFixed(2))})}requestAnimationFrame(lamp)}requestAnimationFrame(lamp);
+// Under a mouse or finger the light is exactly there; left alone, it wanders over the page.
+const pg=$$("#page span"),st=$("#lamp"),gl=$("#glow"),lit=pg.map(()=>-1);let hand=0,since=0,mouse=false,px=0,py=0,gx=0,gy=0,was=0,at0=[],box=null;
+function words(){const r=st.getBoundingClientRect(),b=$("#page").getBoundingClientRect();box={x:b.left-r.left,y:b.top-r.top,w:b.width,h:b.height};at0=pg.map(s=>{const q=s.getBoundingClientRect();return[q.left+q.width/2-r.left,q.top+q.height/2-r.top]})}
+new ResizeObserver(words).observe(st);new ResizeObserver(words).observe($("#page"));document.fonts.ready.then(words);
+["pointerdown","pointermove"].forEach(n=>st.addEventListener(n,e=>{const t=performance.now();if(!hand||(!mouse&&t-hand>5000)){since=t;words()}hand=t;mouse=e.pointerType=="mouse";px=e.clientX;py=e.clientY}));st.addEventListener("pointerleave",()=>{if(mouse)hand=0});
+function lamp(t){const r=st.getBoundingClientRect();if(box&&r.bottom>0&&r.top<innerHeight){const held=hand&&(mouse||t-hand<5000),dt=Math.min(100,t-was);let tx,ty,k;
+if(held){tx=px-r.left;ty=py-r.top;k=t-since>120?1:1-Math.exp(-dt/25)}else{const u=calm?1.2:t/2600;tx=box.x+box.w*(.5+.38*Math.sin(u));ty=box.y+box.h*(.5+.3*Math.sin(u*.63));k=1-Math.exp(-dt/110)}
+gx+=(tx-gx)*k;gy+=(ty-gy)*k;gl.style.transform=`translate(${gx}px,${gy}px)`;const R=Math.max(150,Math.min(330,innerWidth*.2));
+at0.forEach(([x,y],i)=>{const n=Math.round(cl(1.45-Math.hypot(x-gx,(y-gy)*1.25)/R*1.2)*50)/50;if(n!=lit[i]){lit[i]=n;pg[i].style.setProperty("--n",n)}})}was=t;requestAnimationFrame(lamp)}requestAnimationFrame(lamp);
 // read aloud
 const S=["只有","一只","猫","还","守在","那里，","好像","在等","什么人。"];S.forEach(w=>{const s=document.createElement("span");s.textContent=w;$("#line").append(s)});
 // each word lights up when the recording reaches it (seconds into read-to-me.mp3)
