@@ -28,9 +28,14 @@ st.addEventListener("pointermove",e=>{hand=performance.now();mouse=e.pointerType
 function lamp(t){const r=st.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const b=$("#page").getBoundingClientRect();if(hand&&(mouse||t-hand<5000)){tx=px-r.left;ty=py-r.top}else{const u=calm?1.2:t/2600;tx=b.left-r.left+b.width*(.5+.38*Math.sin(u));ty=b.top-r.top+b.height*(.5+.3*Math.sin(u*.63))}
 gx+=(tx-gx)*.14;gy+=(ty-gy)*.14;gl.style.transform=`translate(${gx}px,${gy}px)`;const R=Math.max(150,Math.min(330,innerWidth*.2));pg.map(s=>s.getBoundingClientRect()).forEach((q,i)=>{const s=pg[i],d=Math.hypot(q.left+q.width/2-r.left-gx,(q.top+q.height/2-r.top-gy)*1.25);s.style.setProperty("--n",cl(1.45-d/R*1.2).toFixed(2))})}requestAnimationFrame(lamp)}requestAnimationFrame(lamp);
 // read aloud
-const S=["只有","一只","猫","还","守在","那里，","好像","在等","什么人。"];S.forEach(w=>{const s=document.createElement("span");s.textContent=w;$("#line").append(s)});let run=0;
-$("#play").onclick=()=>{const me=++run,a=$$("#line span");a.forEach(s=>s.className="");try{speechSynthesis.cancel();const v=speechSynthesis.getVoices().find(v=>/^zh[-_]CN/i.test(v.lang));if(v){const u=new SpeechSynthesisUtterance(S.join(""));u.voice=v;u.lang="zh-CN";u.rate=.8;speechSynthesis.speak(u)}}catch(e){}
-let i=0;(function go(){if(me!=run)return;if(i)a[i-1].className="done";if(i<a.length){a[i].className="on";setTimeout(go,230+S[i].length*170);i++}})()};
+const S=["只有","一只","猫","还","守在","那里，","好像","在等","什么人。"];S.forEach(w=>{const s=document.createElement("span");s.textContent=w;$("#line").append(s)});
+// each word lights up when the recording reaches it (seconds into read-to-me.mp3)
+const at=[.08,.5,.84,1.04,1.2,1.6,2.57,2.96,3.26],end=3.86,voice=$("#voice"),label=$("#play span");let run=0,reading=false;
+function rest(){run++;reading=false;label.textContent="Read it to me"}
+$("#play").onclick=()=>{const a=$$("#line span");if(reading){rest();voice.pause();a.forEach(s=>s.className="");return}
+const me=++run,t0=performance.now();let silent=false;reading=true;label.textContent="Stop";voice.currentTime=0;voice.play().catch(()=>{silent=true});
+(function go(){if(me!=run)return;const t=silent?(performance.now()-t0)/1000:voice.currentTime;a.forEach((s,i)=>{const c=t>=(at[i+1]??end)?"done":t>=at[i]?"on":"";if(s.className!=c)s.className=c});
+if(t>=end)rest();else setTimeout(go,30)})()};
 // your turn
 $("#chk").onclick=()=>{$("#ans").innerHTML="<p>“It’s night, and you’re reading under the lamp.”</p><p style='color:#d3e2ee;font-size:.78em'>You knew every word, so it was easy. That’s all 夜⁠读 does: it keeps finding you the next page like this one.</p>"};
 layout();document.fonts.ready.then(layout);addEventListener("load",layout);
