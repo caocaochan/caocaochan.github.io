@@ -75,10 +75,11 @@
   },
   {
     "name": "Subtitle Hider",
-    "url": "https://github.com/caocaochan/subtitle-hider",
+    "url": "https://github.com/caocaochan/subtitle-hider/releases/latest",
     "language": "Rust",
     "languageColor": "peach",
-    "description": "Small blur bar that stays on top of your video and hides hardcoded subtitles, for Windows, Linux, and macOS (untested).",
+    "releaseRepo": "caocaochan/subtitle-hider",
+    "description": "Small blur bar that stays on top of your video and hides hardcoded subtitles, for Windows, Linux, and macOS (partly tested).",
     "tags": ["subtitles", "video", "windows", "linux", "macos", "rust"],
     "features": [
       "Drag to move or resize, scroll to change the blur or black tint",
