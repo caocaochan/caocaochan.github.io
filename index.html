@@ -365,6 +365,27 @@
     text-wrap: pretty;
   }
 
+  .project-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 10px;
+    margin-left: 36px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+
+  .project-downloads a {
+    color: var(--lavender);
+    text-decoration: none;
+  }
+
+  .project-downloads a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
   /* Expandable details */
   .project-details {
     height: 0;
@@ -701,6 +722,17 @@
     article.appendChild(header);
 
     article.appendChild(createElement('p', 'project-desc', project.description));
+
+    if (Array.isArray(project.downloads) && project.downloads.length > 0) {
+      var downloads = createElement('div', 'project-downloads');
+      downloads.appendChild(createElement('span', '', 'Download:'));
+      project.downloads.forEach(function (download) {
+        var downloadLink = createElement('a', '', download.label);
+        downloadLink.href = download.url;
+        downloads.appendChild(downloadLink);
+      });
+      article.appendChild(downloads);
+    }
 
     var details = createElement('div', 'project-details');
     var detailsInner = createElement('div', 'project-details-inner');
